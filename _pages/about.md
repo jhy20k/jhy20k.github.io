@@ -22,7 +22,8 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a Ph.D. student in the Department of Electrical and Information Engineering at [Seoul National University of Science and Technology](https://www.seoultech.ac.kr/), Korea, where I am a member of Prof. [Hyun Kim](https://idsl.seoultech.ac.kr/?p=people#Prof)’s [IDSL Lab](https://idsl.seoultech.ac.kr/index.php). My research focuses on efficient large language model (LLM) inference, hardware–software co-design, and memory-centric architectures.
+I am a Ph.D. student in the Department of Electrical and Information Engineering at [Seoul National University of Science and Technology](https://www.seoultech.ac.kr/) (SEOULTECH), Korea, where I am a member of Prof. [Hyun Kim](https://idsl.seoultech.ac.kr/?p=people#Prof)’s [IDSL Lab](https://idsl.seoultech.ac.kr/index.php). 
 
-My recent work explores how to reduce data movement in heterogeneous LLM serving systems by co-designing compression algorithms and processing-in-memory (PIM) hardware. I also study how memory architecture affects the energy efficiency of AI agents. More broadly, I use workload analysis and architectural simulation to guide the design of scalable, energy-efficient on-device AI systems.
+My research focuses on memory architectures that enable AI systems to realize the full potential of advances in models and algorithms. I study how memory bottlenecks limit the accuracy, performance, and energy efficiency of AI inference, and how hardware–software co-design can overcome these limitations.
 
+My recent work explores lossless compression, quantization, and processing-in-memory (PIM) for efficient large language model (LLM) inference. My current research extends these efforts to heterogeneous memory hierarchies for server and on-device AI systems, with a particular focus on enabling accurate, responsive, and energy-efficient AI agents through workload-driven architectural design and simulation.
