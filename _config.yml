@@ -222,6 +222,7 @@ exclude:
   - docker-compose.yml
   - docker-compose-slim.yml
   - docs/
+  - test/
   - FAQ.md
   - Gemfile
   - Gemfile.lock
@@ -442,7 +443,7 @@ imagemagick:
     - ".jpeg"
     - ".png"
     - ".tiff"
-    - ".gif"
+    # Preserve GIF animations as original assets instead of transcoding to WebP.
   output_formats:
     webp: "-auto-orient -quality 85"
 

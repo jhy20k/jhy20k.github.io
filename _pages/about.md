@@ -93,7 +93,11 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   .jl-sidebar {
     position: sticky;
     top: 5.5rem;
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
     min-width: 0;
+    padding-right: 0.2rem;
   }
 
   .jl-portrait {
@@ -189,15 +193,6 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   .jl-section:first-child {
     border: 0;
     padding-top: 0;
-  }
-
-  .jl-eyebrow {
-    color: var(--jl-accent);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    margin-bottom: 0.55rem;
   }
 
   .jl-subtitle {
@@ -342,7 +337,9 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   }
 
   .jl-home .publications h2.bibliography {
-    display: none;
+    font-size: 1rem;
+    color: var(--jl-muted);
+    margin: 0.7rem 0;
   }
 
   .jl-home .publications ol.bibliography {
@@ -360,7 +357,7 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .jl-home {
       padding-top: 0.5rem;
     }
@@ -371,6 +368,9 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 
     .jl-sidebar {
       position: static;
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
       display: grid;
       grid-template-columns: 106px minmax(0, 1fr);
       gap: 0 1rem;
@@ -432,6 +432,8 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   @media print {
     .jl-sidebar {
       position: static;
+      max-height: none;
+      overflow: visible;
     }
 
     .jl-sidebar-nav,
@@ -489,9 +491,8 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 
     <div class="jl-main">
       <section id="Introduction" class="jl-section" aria-labelledby="jl-intro-heading">
-        <div class="jl-eyebrow">Academic Homepage</div>
         <h1 id="jl-intro-heading">Junghyeok Lee</h1>
-        <p class="jl-subtitle">Ph.D. Student in Computer Architecture &amp; AI Systems</p>
+        <p class="jl-subtitle">Ph.D. Student · Computer Architecture &amp; AI Systems</p>
         <p class="jl-lead">
           I am a Ph.D. student in the Department of Electrical and Information Engineering at
           <a href="https://www.seoultech.ac.kr/">Seoul National University of Science and Technology (SEOULTECH)</a>,
@@ -658,5 +659,6 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
       </section>
       {% endif %}
     </div>
+
   </div>
 </div>
