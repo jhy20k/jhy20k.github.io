@@ -6,7 +6,7 @@ nav: true
 nav_order: 3
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=45' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=46' | relative_url }}">
 
 <div class="jl-site interests-page">
 

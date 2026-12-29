@@ -1918,3 +1918,11 @@ summary .pulse {
 .jl-home .jl-sidebar {
   scrollbar-color: var(--rule) transparent;
 }
+@media (max-width: 760px) {
+  .jl-home .jl-sidebar .plate {
+    max-width: 96%;
+  }
+  .jl-home .jl-sidebar .plate:before {
+    right: -1.5%;
+  }
+}

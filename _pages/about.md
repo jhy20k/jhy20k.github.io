@@ -6,7 +6,7 @@ nav: false
 description: Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design.
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=45' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=46' | relative_url }}">
 
 {% assign cv = site.data.cv.cv %}
 {% assign cv_sections = cv.sections %}
