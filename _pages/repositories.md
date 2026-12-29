@@ -7,6 +7,8 @@ nav: false
 nav_order: 4
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+
 {% if site.data.repositories.github_users %}
 
 ## GitHub users

@@ -28,6 +28,23 @@
     if (!data) return;
     card.dataset.topics = data.topics.join(" ");
     const links = body.querySelector(".links");
+    const bib = body.querySelector("div.bibtex code");
+    if (links && bib) {
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "Copy BibTeX";
+      copy.className = "copy-cite";
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(bib.textContent);
+          copy.textContent = "Copied";
+          setTimeout(() => (copy.textContent = "Copy BibTeX"), 1600);
+        } catch {
+          window.prompt("Copy BibTeX", bib.textContent);
+        }
+      };
+      links.append(copy);
+    }
     const title = body.querySelector(".title");
     const paper = links && Array.from(links.querySelectorAll("a[href]")).find((link) => link.textContent.trim() === "HTML");
     if (title && paper) {
