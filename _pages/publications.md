@@ -6,7 +6,7 @@ nav: true
 nav_order: 1
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=44' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=46' | relative_url }}">
 
 <div class="jl-site jl-catalog" id="Publications">
   <h1>Publications</h1>

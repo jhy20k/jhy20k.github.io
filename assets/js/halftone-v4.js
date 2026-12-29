@@ -7,6 +7,11 @@
     const open = rows.some((r) => !r.open);
     rows.forEach((r) => (r.open = open));
   };
+  const sidebar = document.querySelector(".jl-sidebar");
+  const updateSidebarHeight = () => sidebar.style.setProperty("--jl-sidebar-height", Math.ceil(sidebar.getBoundingClientRect().height) + "px");
+  const sidebarObserver = new ResizeObserver(updateSidebarHeight);
+  sidebarObserver.observe(sidebar);
+  updateSidebarHeight();
   const tree = document.querySelector(".interest-tree");
   const paperNames = { lee2025prime: "PriME", lee2025xnc: "XNC", hwang2025survey: "CPU & Memory Survey" };
   const catalog = document.querySelector("#Publications");

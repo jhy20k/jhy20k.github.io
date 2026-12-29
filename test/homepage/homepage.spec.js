@@ -242,18 +242,31 @@ test("Research tree links all three papers across topics", async ({ page }, test
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const tree = page.locator(".interest-tree");
   await expect(tree.locator(".tree-root")).toContainText("3 papers");
-  await expect(tree.locator(".paper-count")).toHaveText(["2", "2", "1"]);
+  await expect(tree.locator(".paper-count")).toHaveText(["1", "2", "1", "2"]);
   await expect(tree.locator(".tree-leaf")).toContainText("Ongoing Research");
-  for (const branch of ["memory", "compression", "simulation"]) {
+  await expect(tree.locator(".branches summary")).toHaveText([
+    "Processing-in-Memory1",
+    "LLM Compression2",
+    "Architecture Simulation1",
+    "Memory Systems2",
+  ]);
+  const sidebar = page.locator(".jl-sidebar");
+  await expect(sidebar).toHaveCSS("overflow-y", "visible");
+  await expect(sidebar).toHaveCSS("max-height", "none");
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(2);
+  for (const branch of ["pim", "compression", "simulation", "memory"]) {
     const summary = tree.locator('[data-branch="' + branch + '"] summary');
     if (testInfo.project.name === "mobile") await summary.tap();
     else await summary.click();
   }
-  await expect(tree.locator("li a")).toHaveCount(5);
-  await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(2);
+  await expect(tree.locator("li a")).toHaveCount(6);
+  await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(3);
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(2);
+  await page.locator(".jl-sidebar .cv").scrollIntoViewIfNeeded();
+  await expect(page.locator(".jl-sidebar .cv")).toBeInViewport();
   await tree.screenshot({ animations: "disabled", path: testInfo.outputPath("interests.png") });
   const links = tree.locator("li a");
-  for (const index of [0, 1, 2, 4, 3]) {
+  for (const index of [0, 1, 3, 4, 5, 2]) {
     const link = links.nth(index);
     const hash = await link.getAttribute("href");
     if (testInfo.project.name === "mobile") await link.tap();
@@ -338,6 +351,7 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
     await expect(canvas).toHaveAttribute("data-wave", "seen");
   }
   await expect(markers).toHaveCount(6);
+  await expect(page.locator(".race > small")).toHaveCount(0);
   for (const button of await markers.all()) {
     if (testInfo.project.name === "mobile") await button.tap();
     else await button.hover();
