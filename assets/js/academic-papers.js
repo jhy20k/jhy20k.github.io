@@ -11,14 +11,14 @@
     },
     lee2025xnc: {
       abstract:
-        "Quantizing a small language model to four bits can leave a substantial share of its storage in the embedding table. These weights often remain in FP16 to preserve accuracy, yet they contain few of the zeros, small values or repeated patterns that conventional lossless compressors exploit. XNC transforms neighboring 16-bit blocks with XOR and inverts the result. When the resulting pattern permits, the encoder omits predictable bits and represents a block in nine bits. Decoding restores the original weights exactly. The hardware takes four cycles to compress a block and three to decompress it. Across the evaluated models, XNC achieves an average compression ratio of 1.34× for embeddings and reduces overall model size by 9.91%.",
+        "Although 4-bit quantized small LLMs have been proposed recently, many studies have retained FP16 precision for embedding layers, as they constitute a relatively small proportion of the overall model in existing LLMs and suffer from severe accuracy degradation when quantized. However, in quantized small LLMs, the embedding layer accounts for a substantial proportion of the total model parameters, necessitating its compression. Since embedding layers are sensitive to approximation, lossless compression is more desirable than lossy compression methods such as quantization. While existing lossless compression methods efficiently compress patterns such as zeros, narrow values, or frequently occurring values, embedding layers typically lack these patterns, making effective compression more challenging. In this paper, we propose XOR and NOT-based lossless compression (XNC), which applies XOR operations between adjacent 16-bit blocks and then performs a NOT operation on the result, effectively truncating the upper and lower bits to compress the embedding layer to 9-bit without any loss. The proposed method leverages XOR and NOT operations, enabling easy hardware implementation, with only four cycles required for compression and three cycles for decompression, ensuring efficient data compression without performance degradation. As a result, the proposed compression technique achieves an average compression ratio of 1.34× for the embedding layers of small LLMs without any loss, effectively reducing the model size of 4-bit quantized LLMs by an average of 9.91%. The code is available at https://github.com/IDSL-SeoulTech/XNC.",
       topics: ["compression"],
       summary:
         "A lossless XOR- and NOT-based compression approach for unquantized LLM embedding layers, targeting memory footprint without quantizing embedding values.",
     },
     hwang2025survey: {
       abstract:
-        "Computer architects often need to model a processor, its memory hierarchy and an accelerator together. Which simulator can answer a particular design question, and when must several tools work together? This survey compares how CPU and memory simulators represent hardware, which operations they support and what performance metrics they report. Case studies examine how researchers modify existing simulators or combine them to model GPUs, neural processing units and processing-in-memory architectures. The survey also considers how compiler integration can help evaluate optimizations across hardware and software. These comparisons guide researchers in choosing or building a simulation environment for complex workloads.",
+        "In computer architecture studies, simulators are crucial for design verification, reducing research and development time and ensuring the high accuracy of verification results. Several studies have developed and employed a verification environment by designing a custom in-house simulator that verifies the performance improvement of the proposed architecture for each research purpose by integrating multiple simulators or modifying existing ones. Recent advancements in deep neural networks and increased computational complexity have prompted research into emerging technologies, such as GPUs, processing-in-memory (PIM), and neural processing units (NPUs). Recently, custom in-house simulators were developed and actively employed for performance verification. However, constructing proper custom in-house simulators requires a greater grasp of the support functions and characteristics of current architectural simulators, which constitute the backbone of simulator creation. To meet these criteria, a comprehensive comparative analysis was conducted by examining the structures and output metrics supported across various architecture simulators, including representative CPU and memory simulators. Furthermore, it analyzes actual case studies of in-house simulators developed in recent emerging technology research (i.e., GPUs, NPUs, PIM). Additionally, we examine the characteristics of compilers that support optimization for various recent workloads and simulators by analyzing case studies in which the integration of simulators and compilers has contributed to optimizing the overall simulator operations. Analyzing the overall verification process using these simulators, comparing each component, and confirming actual cases can provide essential insights for selecting and developing simulators suitable for computer architecture research. Consequently, this study contributes to maximizing the accuracy and efficiency of computer architecture research.",
       topics: ["memory", "simulation"],
       summary:
         "A survey of CPU and memory simulators for computer architecture, covering compiler integration and simulation approaches for emerging technologies.",
@@ -73,14 +73,6 @@
       panel.hidden = true;
       text.textContent = data.abstract;
       panel.append(text);
-      if (body.id !== "lee2025prime" && paper) {
-        const source = document.createElement("a");
-        source.href = paper.href;
-        source.textContent = "Adapted from the published abstract ↗";
-        source.target = "_blank";
-        source.rel = "noopener";
-        panel.append(source);
-      }
       toggle.setAttribute("aria-controls", panel.id);
       toggle.setAttribute("aria-expanded", "false");
       toggle.onclick = () => {

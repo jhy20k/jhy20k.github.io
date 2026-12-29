@@ -204,7 +204,10 @@ async function checkPapers(publications) {
       await expect(panel).toBeHidden();
       await button.click();
       await expect(panel).toBeVisible();
-      await expect(panel).toHaveText(/.{300}/);
+      await expect(panel).toHaveText(/.{1500}/);
+      await expect(panel.locator("br,a")).toHaveCount(0);
+      await expect(panel.locator("p")).toHaveCount(1);
+      expect(await panel.textContent()).not.toMatch(/[\r\n]/);
       if (i === 0) await publications.page().screenshot({ path: test.info().outputPath("abstract.png"), fullPage: true });
       await button.press("Enter");
       await expect(panel).toBeHidden();
@@ -304,6 +307,32 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
   await page.goto("/running/");
   await expect(page.locator(".course[data-ready]")).toHaveCount(2);
   const markers = page.locator(".race button");
+  for (const course of await page.locator(".course").all()) {
+    const boxes = await course.locator("button").evaluateAll((items) => items.map((b) => b.getBoundingClientRect().toJSON()));
+    for (const [i, b] of boxes.entries()) {
+      expect(b.left).toBeGreaterThanOrEqual(0);
+      expect(b.right).toBeLessThanOrEqual(page.viewportSize().width);
+      for (const c of boxes.slice(i + 1)) expect(b.right <= c.left || b.left >= c.right || b.bottom <= c.top || b.top >= c.bottom).toBeTruthy();
+    }
+    const canvas = course.locator("canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    const pos = { x: 64, y: 44 };
+    if (testInfo.project.name === "mobile") await canvas.tap({ position: pos });
+    else await canvas.hover({ position: pos });
+    await expect
+      .poll(
+        () =>
+          canvas.evaluate((c) => {
+            const scale = c.width / c.clientWidth;
+            return c
+              .getContext("2d")
+              .getImageData(40 * scale, 20 * scale, 48 * scale, 48 * scale)
+              .data.some((v) => v !== 0);
+          }),
+        { intervals: [16, 25, 50] }
+      )
+      .toBeTruthy();
+  }
   await expect(markers).toHaveCount(6);
   for (const button of await markers.all()) {
     if (testInfo.project.name === "mobile") await button.tap();
