@@ -1,0 +1,16 @@
+<p class="jl-section-note">* Equal contribution.</p>
+<div class="jl-filters" role="group" aria-label="Filter publications by research topic" hidden>
+  <button type="button" class="jl-filter" data-topic="all" aria-pressed="true" aria-controls="jl-publication-list">All</button>
+  <button type="button" class="jl-filter" data-topic="memory" aria-pressed="false" aria-controls="jl-publication-list">
+    Memory Systems &amp; PIM
+  </button>
+  <button type="button" class="jl-filter" data-topic="compression" aria-pressed="false" aria-controls="jl-publication-list">LLM Compression</button>
+  <button type="button" class="jl-filter" data-topic="simulation" aria-pressed="false" aria-controls="jl-publication-list">
+    Architecture &amp; Simulation
+  </button>
+</div>
+<p class="jl-filter-status" role="status" hidden></p>
+<div id="jl-publication-list" class="publications">
+  {% bibliography %}
+</div>
+<script defer src="{{ '/assets/js/academic-papers.js' | relative_url }}"></script>

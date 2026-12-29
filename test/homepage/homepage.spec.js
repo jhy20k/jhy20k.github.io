@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const sections = ["Introduction", "News", "Research", "Publications", "Projects", "Awards"];
+const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications", "Awards"];
 
 for (const theme of ["light", "dark"]) {
   test(`academic homepage structure, layout, navigation and links (${theme})`, async ({ page, request }, testInfo) => {
@@ -26,15 +26,18 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator("#Publications")).toContainText("PriME");
     await expect(home.locator("#Publications")).toContainText("XNC");
     await expect(home.locator("#Publications")).toContainText("Survey of CPU and Memory Simulators");
-    await expect(home.locator("#Projects .jl-records li").first()).toBeVisible();
+    await expect(home.locator("#Projects,.jl-sidebar-nav")).toHaveCount(0);
+    await expect(home.locator(".jl-action")).toHaveCount(1);
+    await expect(home.locator(".jl-action")).toHaveAttribute("href", "/cv/");
+    await expect(home.locator("#News li")).toHaveCount(4);
+    await expect(page.locator("#navbar a[href='/news/']")).toHaveCount(1);
     await expect(home.locator("#Awards .jl-records li").first()).toBeVisible();
-    for (const name of ["Talks & Lectures", "Media & Impact", "Blog"]) {
+    for (const name of ["Talks & Lectures", "Media & Impact", "Blog", "Scholarships & Research Support", "Research Projects"]) {
       await expect(home.getByRole("heading", { name, exact: true })).toHaveCount(0);
     }
 
     for (const id of sections) {
       await expect(home.locator(`#${id}`)).toBeVisible();
-      await expect(home.locator(`.jl-index a[href="#${id}"]`)).toBeVisible();
     }
     await expect.poll(() => home.locator(".jl-portrait").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
 
@@ -49,7 +52,6 @@ for (const theme of ["light", "dark"]) {
         desktopColumns: sidebar.right <= main.left + 2,
         overflow: Math.max(0, node.scrollWidth - node.clientWidth, document.documentElement.scrollWidth - innerWidth),
         availableWidth: node.getBoundingClientRect().width / innerWidth,
-        overviewColumns: getComputedStyle(node.querySelector(".jl-overview-grid")).gridTemplateColumns.split(" ").length,
       };
     });
     if (testInfo.project.name === "mobile") expect(layout.mobileStack).toBeTruthy();
@@ -57,7 +59,11 @@ for (const theme of ["light", "dark"]) {
     expect(layout.overflow).toBeLessThanOrEqual(3);
     expect(layout.availableWidth).toBeGreaterThan(0.9);
     if (testInfo.project.name === "desktop" || testInfo.project.name === "wide-desktop") {
-      expect(layout.overviewColumns).toBe(3);
+      const boxes = await home
+        .locator("#Education,#Experience,#News")
+        .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
+      expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
+      expect(boxes[2].top).toBeGreaterThanOrEqual(boxes[1].bottom - 1);
       await expect(home.getByRole("heading", { name: "Education", exact: true })).toBeInViewport();
       await expect(home.getByRole("heading", { name: "Experience", exact: true })).toBeInViewport();
       await expect(home.getByRole("heading", { name: "Latest News", exact: true })).toBeInViewport();
@@ -82,36 +88,24 @@ for (const theme of ["light", "dark"]) {
       expect(result.ok(), `local link: ${href}`).toBeTruthy();
     }
 
-    await home.locator('.jl-index a[href="#Publications"]').click();
-    await expect(page).toHaveURL(/#Publications$/);
+    await page.goto("/#Publications", { waitUntil: "domcontentloaded" });
     await expect(home.locator("#Publications h2").first()).toBeInViewport();
     const publications = home.locator("#Publications");
-    const cards = publications.locator("ol.bibliography > li");
-    await expect(cards).toHaveCount(3);
-    await expect(publications.locator(".jl-paper-summary")).toHaveCount(3);
-    await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
-    await expect
-      .poll(() => publications.locator("img.preview").evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0)))
-      .toBeTruthy();
-    const filters = publications.getByRole("group", { name: "Filter publications by research topic" });
-    const memory = filters.getByRole("button", { name: "Memory Systems & PIM", exact: true });
-    await memory.click();
-    await expect(memory).toHaveAttribute("aria-pressed", "true");
-    await expect(publications.getByRole("status")).toHaveText("2 of 3 publications");
-    await expect(publications.locator("#lee2025prime")).toBeVisible();
-    await expect(publications.locator("#lee2025xnc")).toBeHidden();
-    await filters.getByRole("button", { name: "LLM Compression", exact: true }).click();
-    await expect(publications.locator("#lee2025xnc")).toBeVisible();
-    await expect(publications.locator("#hwang2025survey")).toBeHidden();
-    await filters.getByRole("button", { name: "Architecture & Simulation", exact: true }).click();
-    await expect(publications.getByRole("status")).toHaveText("1 of 3 publications");
-    await expect(publications.locator("#hwang2025survey")).toBeVisible();
-    await filters.getByRole("button", { name: "All", exact: true }).click();
-    await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
-    const bib = publications.getByRole("button", { name: "Bib", exact: true }).first();
-    await expect(bib).toBeVisible();
-    await bib.click();
-    await expect(home.locator("#Publications div.bibtex").first()).toBeVisible();
+    await checkPapers(publications);
+    await page.goto("/publications/", { waitUntil: "domcontentloaded" });
+    const catalog = page.locator("#Publications");
+    await expect(catalog.getByRole("searchbox")).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("catalog.png"), fullPage: true });
+    await checkPapers(catalog);
+    await catalog.getByRole("button", { name: "LLM Compression" }).click();
+    await catalog.getByRole("searchbox").fill("XNC");
+    await expect(catalog.getByRole("status")).toHaveText("1 of 3 publications");
+    await expect(catalog.locator("#lee2025xnc")).toBeVisible();
+    await catalog.getByRole("button", { name: "Architecture & Simulation" }).click();
+    await expect(catalog.getByRole("status")).toHaveText("0 of 3 publications");
+    await page.goto("/news/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".jl-news li")).toHaveCount(4);
+    await expect(page.locator(".jl-news")).toContainText("ICCD 2025");
   });
 }
 
@@ -132,3 +126,31 @@ test("dedicated publications, CV, news and running pages remain available", asyn
   expect(pdf.ok()).toBeTruthy();
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
+async function checkPapers(publications) {
+  const cards = publications.locator("ol.bibliography > li");
+  await expect(cards).toHaveCount(3);
+  await expect(publications.locator(".jl-paper-summary")).toHaveCount(3);
+  await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
+  await expect
+    .poll(() => publications.locator("img.preview").evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0)))
+    .toBeTruthy();
+  const filters = publications.getByRole("group", { name: "Filter publications by research topic" });
+  const memory = filters.getByRole("button", { name: "Memory Systems & PIM", exact: true });
+  await memory.click();
+  await expect(memory).toHaveAttribute("aria-pressed", "true");
+  await expect(publications.getByRole("status")).toHaveText("2 of 3 publications");
+  await expect(publications.locator("#lee2025prime")).toBeVisible();
+  await expect(publications.locator("#lee2025xnc")).toBeHidden();
+  await filters.getByRole("button", { name: "LLM Compression", exact: true }).click();
+  await expect(publications.locator("#lee2025xnc")).toBeVisible();
+  await expect(publications.locator("#hwang2025survey")).toBeHidden();
+  await filters.getByRole("button", { name: "Architecture & Simulation", exact: true }).click();
+  await expect(publications.getByRole("status")).toHaveText("1 of 3 publications");
+  await expect(publications.locator("#hwang2025survey")).toBeVisible();
+  await filters.getByRole("button", { name: "All", exact: true }).click();
+  await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
+  const bib = publications.getByRole("button", { name: "Bib", exact: true }).first();
+  await expect(bib).toBeVisible();
+  await bib.click();
+  await expect(publications.locator("div.bibtex").first()).toBeVisible();
+}
