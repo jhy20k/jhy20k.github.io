@@ -1590,3 +1590,8 @@ summary .pulse {
     margin-bottom: 6px;
   }
 }
+.fold.direct-paper::details-content {
+  transition: none !important;
+  block-size: auto !important;
+  content-visibility: visible !important;
+}

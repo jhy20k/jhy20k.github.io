@@ -36,6 +36,7 @@
       link.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        event.stopPropagation();
         if (location.hash !== link.hash) history.pushState(null, "", link.hash);
         revealPaper(entry);
       });
@@ -44,23 +45,27 @@
   }
   function revealPaper(entry) {
     const research = document.getElementById("Research");
+    // A direct paper link needs the full layout before scrolling to its anchor.
+    research.classList.add("direct-paper");
     research.open = true;
     catalog.querySelector('[data-topic="all"]').click();
     const card = entry.closest("li");
     for (const selected of catalog.querySelectorAll(".paper-selected")) selected.classList.remove("paper-selected");
     card.classList.add("paper-selected");
     entry.tabIndex = -1;
-    requestAnimationFrame(() => {
+    const align = () => {
+      if (location.hash !== "#" + entry.id || !research.open) return;
       entry.focus({ preventScroll: true });
-      const settle = () => entry.scrollIntoView({ block: "center", behavior: "instant" });
-      settle();
-      Promise.allSettled(
-        research
-          .getAnimations({ subtree: true })
-          .filter((a) => a.effect.getComputedTiming().endTime < 1000)
-          .map((a) => a.finished)
-      ).then(settle);
-    });
+      window.scrollTo({ top: Math.max(0, window.scrollY + entry.getBoundingClientRect().top - 92), behavior: "instant" });
+    };
+    align();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        align();
+        research.classList.remove("direct-paper");
+      })
+    );
+    if (document.readyState !== "complete") window.addEventListener("load", align, { once: true });
   }
   function jump() {
     const id = location.hash.slice(1);
@@ -292,7 +297,7 @@
       });
       row.addEventListener("toggle", () => {
         body.getAnimations().forEach((a) => a.cancel());
-        if (row.open && !reduced.matches) {
+        if (row.open && !row.classList.contains("direct-paper") && !reduced.matches) {
           const start = "circle(0% at " + origin + "% 0%)",
             end = "circle(150% at " + origin + "% 0%)";
           body.animate(
