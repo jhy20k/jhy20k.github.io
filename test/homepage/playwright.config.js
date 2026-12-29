@@ -19,7 +19,9 @@ module.exports = defineConfig({
         timeout: 30000,
       },
   projects: [
+    { name: "wide-desktop", use: { viewport: { width: 1920, height: 1080 } } },
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
+    { name: "laptop", use: { viewport: { width: 1024, height: 768 } } },
     { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2, hasTouch: true } },
   ],
