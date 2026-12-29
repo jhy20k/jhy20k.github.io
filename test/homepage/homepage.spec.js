@@ -315,23 +315,27 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
       for (const c of boxes.slice(i + 1)) expect(b.right <= c.left || b.left >= c.right || b.bottom <= c.top || b.top >= c.bottom).toBeTruthy();
     }
     const canvas = course.locator("canvas");
-    await canvas.scrollIntoViewIfNeeded();
-    const pos = { x: 64, y: 44 };
+    await canvas.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    await page.mouse.move(1, 1);
+    const pos = { x: 54, y: 46 };
+    await canvas.evaluate((c) => {
+      const scale = c.width / c.clientWidth,
+        ctx = c.getContext("2d");
+      c.addEventListener("pointerdown", start, { once: true });
+      c.addEventListener("pointermove", start, { once: true });
+      function start(e) {
+        const startTime = performance.now();
+        function sample() {
+          const data = ctx.getImageData(12 * scale, 4 * scale, 84 * scale, 84 * scale).data;
+          if (data.some((v) => v !== 0)) c.dataset.wave = "seen";
+          else if (performance.now() - startTime < 600) requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }
+    });
     if (testInfo.project.name === "mobile") await canvas.tap({ position: pos });
     else await canvas.hover({ position: pos });
-    await expect
-      .poll(
-        () =>
-          canvas.evaluate((c) => {
-            const scale = c.width / c.clientWidth;
-            return c
-              .getContext("2d")
-              .getImageData(40 * scale, 20 * scale, 48 * scale, 48 * scale)
-              .data.some((v) => v !== 0);
-          }),
-        { intervals: [16, 25, 50] }
-      )
-      .toBeTruthy();
+    await expect(canvas).toHaveAttribute("data-wave", "seen");
   }
   await expect(markers).toHaveCount(6);
   for (const button of await markers.all()) {
@@ -341,5 +345,6 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
     await expect(page.locator(".race-detail")).toContainText([await button.getAttribute("data-event")]);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: testInfo.outputPath("races.png"), fullPage: true });
 });

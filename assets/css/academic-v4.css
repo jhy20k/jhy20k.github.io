@@ -1854,13 +1854,13 @@ summary .pulse {
   margin-block: auto;
 }
 .course:not(.ridge) button:nth-of-type(1) {
-  transform: translate(-50%, 14px);
+  transform: translate(-50%, 56px);
 }
 .course:not(.ridge) button:nth-of-type(2) {
-  transform: translate(-50%, calc(-100% - 14px));
+  transform: translate(-52%, calc(-100% - 26px));
 }
 .course:not(.ridge) button:nth-of-type(3) {
-  transform: translate(calc(-100% - 18px), -50%);
+  transform: translate(calc(-100% - 22px), -85%);
 }
 .course:not(.ridge) button:nth-of-type(4) {
   transform: translate(6px, 12px);
