@@ -214,7 +214,7 @@ test("Research tree links all three papers across topics", async ({ page }, test
   const tree = page.locator(".interest-tree");
   await expect(tree.locator(".tree-root")).toContainText("3 papers");
   await expect(tree.locator(".paper-count")).toHaveText(["2", "2", "1"]);
-  await expect(tree.locator(".tree-leaf")).toContainText("No papers yet");
+  await expect(tree.locator(".tree-leaf")).toContainText("Ongoing Research");
   for (const branch of ["memory", "compression", "simulation"]) {
     const summary = tree.locator('[data-branch="' + branch + '"] summary');
     if (testInfo.project.name === "mobile") await summary.tap();
@@ -223,13 +223,54 @@ test("Research tree links all three papers across topics", async ({ page }, test
   await expect(tree.locator("li a")).toHaveCount(5);
   await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(2);
   await tree.screenshot({ path: testInfo.outputPath("interests.png") });
-  const paper = tree.locator('a[href="#lee2025xnc"]');
-  if (testInfo.project.name === "mobile") await paper.tap();
-  else await paper.click();
-  await expect(page.locator("#Research")).toHaveAttribute("open", "");
-  await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+  const links = tree.locator("li a");
+  for (const index of [0, 1, 2, 4, 3]) {
+    const link = links.nth(index);
+    const hash = await link.getAttribute("href");
+    if (testInfo.project.name === "mobile") await link.tap();
+    else await link.click();
+    await expect(page.locator("#Research")).toHaveAttribute("open", "");
+    await expect(page.locator(".paper-selected " + hash)).toBeInViewport();
+    await expect.poll(() => new URL(page.url()).hash).toBe(hash);
+    await expect.poll(() => page.locator(".paper-selected " + hash + " .title").evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(45);
+  }
   await expect(page).toHaveURL(/#lee2025xnc$/);
   await page.screenshot({ path: testInfo.outputPath("selected.png"), animations: "disabled" });
   await page.reload();
   await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+});
+
+test("Halftone responds to pointer position and honors reduced motion", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "mobile") {
+    await page.goto("/");
+    const title = page.locator("#Experience summary");
+    await title.tap();
+    await expect(page.locator("#Experience li").first()).toBeVisible();
+    return;
+  }
+  await page.goto("/");
+  const cv = page.locator(".jl-sidebar .cv");
+  await expect(cv).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await cv.hover();
+  await expect.poll(() => cv.evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("cv-ink");
+  await cv.screenshot({ path: testInfo.outputPath("cv-hover.png") });
+  const track = page.locator(".track");
+  await track.scrollIntoViewIfNeeded();
+  const box = await track.boundingBox();
+  const canvas = page.locator("#waves");
+  const draw = async (y) => {
+    await page.mouse.move(box.x + box.width * 0.49, box.y + box.height * y);
+    return canvas.evaluate((el) => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(el.toDataURL())))));
+  };
+  const a = await draw(0.32),
+    b = await draw(0.7);
+  expect(a !== b).toBeTruthy();
+  const summary = page.locator(".branches summary").first();
+  await summary.hover();
+  await expect(summary).toHaveCSS("--px", /[%]/);
+  await summary.click();
+  await expect(page.locator(".branches details").first()).toHaveAttribute("open", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator("#Experience summary").click();
+  expect(await page.locator("#Experience .fold-body").evaluate((el) => el.getAnimations().length)).toBe(0);
 });
