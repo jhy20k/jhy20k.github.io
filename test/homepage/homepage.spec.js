@@ -11,6 +11,7 @@ for (const theme of ["light", "dark"]) {
 
     const home = page.locator(".jl-home");
     await expect(home).toBeVisible();
+    await expect(page.locator("footer")).toHaveCSS("position", "static");
     await expect(page.locator("#navbar .navbar-menu-list a[href='/']")).toHaveCount(1);
     await expect(home.getByRole("heading", { name: "Junghyeok Lee", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Education", exact: true })).toBeVisible();

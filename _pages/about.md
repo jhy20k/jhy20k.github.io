@@ -20,7 +20,11 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   }
 
   body:has(.jl-home) .container[role="main"] {
-    margin-top: 1.5rem !important;
+    margin-top: 0.85rem !important;
+  }
+
+  body:has(.jl-home) footer.fixed-bottom {
+    position: static;
   }
 
   .jl-home {
@@ -119,6 +123,10 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
     height: auto;
     border: 1px solid var(--jl-rule);
     border-radius: 7px;
+  }
+
+  .jl-profile {
+    margin-top: 0.55rem;
   }
 
   .jl-profile-meta {
@@ -593,6 +601,14 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
     overflow-x: auto;
   }
 
+  @media (min-width: 1161px) {
+    .jl-index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 0.5rem;
+    }
+  }
+
   @media (max-width: 1160px) {
     .jl-overview-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -651,6 +667,7 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
     .jl-profile {
       grid-column: 2;
       grid-row: 1;
+      margin-top: 0;
     }
 
     .jl-profile .jl-sidebar-heading {
