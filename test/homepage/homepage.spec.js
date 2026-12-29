@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+test.use({ baseURL: "https://jhy20k.github.io/" });
 const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications"];
 
 for (const theme of ["light", "dark"]) {
@@ -7,6 +8,7 @@ for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
     await page.addInitScript((setting) => localStorage.setItem("theme", setting), theme);
     const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(new URL(response.url()).host).toBe("jhy20k.github.io");
     expect(response.ok()).toBeTruthy();
 
     const home = page.locator(".jl-home");
@@ -39,7 +41,9 @@ for (const theme of ["light", "dark"]) {
       await expect(home.locator("#eventTip")).toBeVisible();
       await page.screenshot({ path: testInfo.outputPath("timeline.png") });
     }
-    await dot.click();
+    if (testInfo.project.name === "mobile") await dot.tap();
+    else await dot.click();
+    await page.screenshot({ path: testInfo.outputPath("pinned.png") });
     await expect(home.locator("#eventTip")).toBeVisible();
     await expect(home.locator("#eventTip")).toContainText("Sep 2023");
     await page.keyboard.press("Escape");
@@ -149,6 +153,7 @@ test("dedicated publications, CV, news and running pages remain available", asyn
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
     expect(response.ok(), url).toBeTruthy();
     await expect(page.locator(selector).first()).toBeVisible();
+    if (url === "/cv/") await expect(page.locator("#cv-pdf-pages canvas").first()).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(url.split("/")[1] + ".png") });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(3);
   }
