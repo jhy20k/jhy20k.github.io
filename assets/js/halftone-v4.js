@@ -7,8 +7,70 @@
     const open = rows.some((r) => !r.open);
     rows.forEach((r) => (r.open = open));
   };
+  const tree = document.querySelector(".interest-tree");
+  const paperNames = { lee2025prime: "PriME", lee2025xnc: "XNC", hwang2025survey: "CPU & Memory Survey" };
+  const catalog = document.querySelector("#Publications");
+  const papers = [...catalog.querySelectorAll("li[data-topics]")];
+  const root = tree.querySelector(".tree-root");
+  root.append(Object.assign(document.createElement("span"), { textContent: papers.length + " papers" }));
+  for (const branch of tree.querySelectorAll("details")) {
+    const related = papers.filter((card) => card.dataset.topics.split(" ").includes(branch.dataset.branch));
+    const count = document.createElement("span");
+    count.className = "paper-count";
+    count.textContent = String(related.length);
+    count.setAttribute("aria-label", related.length + (related.length === 1 ? " paper" : " papers"));
+    branch.querySelector("summary").append(count);
+    const list = document.createElement("ul");
+    for (const card of related) {
+      const entry = card.querySelector(".row > div[id]");
+      const link = document.createElement("a");
+      link.href = "#" + entry.id;
+      link.title = entry.querySelector(".title").innerText.trim();
+      link.textContent = paperNames[entry.id] || link.title;
+      const venue = document.createElement("small");
+      venue.textContent = card.querySelector("abbr")?.textContent.trim() || "";
+      link.append(venue);
+      const item = document.createElement("li");
+      item.append(link);
+      list.append(item);
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+        revealPaper(entry);
+      });
+    }
+    branch.append(list);
+  }
+  function revealPaper(entry) {
+    const research = document.getElementById("Research");
+    // A direct paper link needs the full layout before scrolling to its anchor.
+    research.classList.add("direct-paper");
+    research.open = true;
+    catalog.querySelector('[data-topic="all"]').click();
+    const card = entry.closest("li");
+    for (const selected of catalog.querySelectorAll(".paper-selected")) selected.classList.remove("paper-selected");
+    card.classList.add("paper-selected");
+    entry.tabIndex = -1;
+    const align = () => {
+      if (location.hash !== "#" + entry.id || !research.open) return;
+      entry.focus({ preventScroll: true });
+      window.scrollTo({ top: Math.max(0, window.scrollY + entry.getBoundingClientRect().top - 92), behavior: "instant" });
+    };
+    align();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        align();
+        research.classList.remove("direct-paper");
+      })
+    );
+    if (document.readyState !== "complete") window.addEventListener("load", align, { once: true });
+  }
   function jump() {
     const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (target && catalog.contains(target) && target.closest("li[data-topics]")) return revealPaper(target);
     const row = rows.find((r) => r.id === (id === "Publications" ? "Research" : id));
     if (row) {
       row.open = true;
@@ -235,7 +297,7 @@
       });
       row.addEventListener("toggle", () => {
         body.getAnimations().forEach((a) => a.cancel());
-        if (row.open && !reduced.matches) {
+        if (row.open && !row.classList.contains("direct-paper") && !reduced.matches) {
           const start = "circle(0% at " + origin + "% 0%)",
             end = "circle(150% at " + origin + "% 0%)";
           body.animate(

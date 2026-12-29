@@ -20,9 +20,9 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator(".jl-portrait")).toHaveCSS("opacity", "1");
     await expect(home.locator(".contact p")).toHaveText("Contact");
     await expect(home.locator(".interests")).toHaveText("Research Interests");
-    await expect(home.locator(".tags")).toBeVisible();
-    await expect(home.locator(".tags")).toContainText("LLM Compression");
-    await expect(home.locator(".tags")).toContainText("AI Agent");
+    await expect(home.locator(".interest-tree")).toBeVisible();
+    await expect(home.locator(".interest-tree")).toContainText("LLM Compression");
+    await expect(home.locator(".interest-tree")).toContainText("AI Agent");
     await expect(home.locator(".contact a[href='https://x.com/j_h__lee']")).toHaveText("X");
     const stops = home.locator(".stop");
     await expect(stops).toHaveCount(5);
@@ -208,3 +208,28 @@ async function checkPapers(publications) {
   await bib.click();
   await expect(publications.locator("div.bibtex").first()).toBeVisible();
 }
+
+test("Research tree links all three papers across topics", async ({ page }, testInfo) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const tree = page.locator(".interest-tree");
+  await expect(tree.locator(".tree-root")).toContainText("3 papers");
+  await expect(tree.locator(".paper-count")).toHaveText(["2", "2", "1"]);
+  await expect(tree.locator(".tree-leaf")).toContainText("No papers yet");
+  for (const branch of ["memory", "compression", "simulation"]) {
+    const summary = tree.locator('[data-branch="' + branch + '"] summary');
+    if (testInfo.project.name === "mobile") await summary.tap();
+    else await summary.click();
+  }
+  await expect(tree.locator("li a")).toHaveCount(5);
+  await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(2);
+  await tree.screenshot({ path: testInfo.outputPath("interests.png") });
+  const paper = tree.locator('a[href="#lee2025xnc"]');
+  if (testInfo.project.name === "mobile") await paper.tap();
+  else await paper.click();
+  await expect(page.locator("#Research")).toHaveAttribute("open", "");
+  await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+  await expect(page).toHaveURL(/#lee2025xnc$/);
+  await page.screenshot({ path: testInfo.outputPath("selected.png"), animations: "disabled" });
+  await page.reload();
+  await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+});

@@ -7,7 +7,7 @@ nav_order: 2
 description: Curriculum Vitae of Junghyeok Lee.
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css' | relative_url }}">
 <div class="jl-site cv-view"><div class="cv-header">
 <h1>Curriculum Vitae</h1>
 <a class="jl-action" href="{{ site.data.socials.cv_pdf | relative_url }}" download>Download PDF</a></div>
