@@ -1053,19 +1053,21 @@ html[data-theme="dark"] .jl-site .publications ol.bibliography .abbr abbr {
   mask-image: radial-gradient(transparent 35%, black 40%, transparent 73%);
   pointer-events: none;
 }
-.scale:not(.recent) .stop[data-n="1"] span,
-.scale:not(.recent) .stop[data-n="2"] span {
-  margin-left: -38px;
+.stop span {
+  margin-left: var(--shift);
 }
-.scale:not(.recent) .stop[data-n="1"] span:before,
-.scale:not(.recent) .stop[data-n="2"] span:before {
-  left: calc(50% + 38px);
+.stop span:before {
+  left: calc(50% - var(--shift));
 }
-.scale:not(.recent) .stop[data-n="4"] span {
-  margin-left: 14px;
+.journey.scrollable .range:before {
+  content: "↔ Scroll";
+  margin-right: auto;
+  color: var(--sub);
+  font: 0.85rem var(--mono);
+  align-self: center;
 }
-.scale:not(.recent) .stop[data-n="4"] span:before {
-  left: calc(50% - 14px);
+body footer.fixed-bottom .container {
+  color: var(--sub) !important;
 }
 #eventTip {
   z-index: 20;

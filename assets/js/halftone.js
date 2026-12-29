@@ -78,12 +78,6 @@
     ["Jul 2023", "IDSL", "Research Student", "Joined the Intelligent Digital System Design Lab at SEOULTECH. July–September 2023."],
     ["Sep 2023", "M.S.", "Started graduate studies", "Electrical and Information Engineering at SEOULTECH, advised by Prof. Hyun Kim."],
     [
-      "Jan 2024",
-      "IEEE CASS",
-      "Student Design Competition",
-      "Won the 2023–2024 IEEE Circuits and Systems Society Student Design Competition, Seoul Chapter.",
-    ],
-    [
       "Aug 2025",
       "ICCD",
       "M.S. graduation & PriME acceptance",
@@ -177,11 +171,14 @@
         context.fill();
       }
     scale.querySelectorAll("button").forEach((b, i) => {
+      // Stagger labels only. The markers stay on the continuous month scale.
+      const offset = first ? 0 : [0, -24, 0, 24, -12, 0, 0][i];
+      b.style.setProperty("--shift", offset + "px");
       b.hidden = i < first;
       b.style.left = ((months[i] - from) * 100) / span + "%";
       b.classList.toggle("start", i === first);
       b.classList.toggle("end", i === months.length - 1);
-      b.classList.toggle("upper", i === 2 || i === 4 || i === 6);
+      b.classList.toggle("upper", i === 2 || i === 5);
     });
     scale.querySelectorAll(".tick").forEach((t) => t.remove());
     for (let m = from + 12; m < months.at(-1); m += 12) {
@@ -192,13 +189,15 @@
       tick.textContent = Math.floor(m / 12);
       scale.append(tick);
     }
+    track.scrollLeft = first ? 0 : track.scrollWidth;
+    journey.classList.toggle("scrollable", track.scrollWidth > track.clientWidth + 1);
     ranges.forEach((b, i) => b.setAttribute("aria-pressed", String(i === Number(first > 0))));
   }
   ranges.forEach(
     (b, i) =>
       (b.onclick = () => {
         first = i;
-        track.scrollLeft = 0;
+
         render();
       })
   );

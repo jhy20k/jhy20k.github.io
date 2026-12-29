@@ -62,21 +62,6 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 {% include_relative _parts/papers.liquid %}
 <a class="jl-more" href="/publications/">All publications</a></div></div>
 </details>
-<details id="Awards" class="fold"><summary><h2>Awards</h2><small>IEEE CASS</small></summary>
-<div class="fold-body"><ul class="jl-records">
-          {% for entry in cv_sections.Awards %}
-          <li>
-            <div class="jl-date">{{ entry.date }}</div>
-            <div>
-              <div class="jl-entry-title">{{ entry.position }}</div>
-              <div class="jl-entry-detail">{{ entry.company }}</div>
-              {% if entry.summary %}<div class="jl-entry-detail">{{ entry.summary }}</div>{% endif %}
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-</details>
       {% if service and service.size > 0 %}
       <section id="Service" class="jl-section" aria-labelledby="jl-service-heading">
         <h2 id="jl-service-heading">Academic Service</h2>

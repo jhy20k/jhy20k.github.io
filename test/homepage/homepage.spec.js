@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications", "Awards"];
+const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications"];
 
 for (const theme of ["light", "dark"]) {
   test(`academic homepage structure, layout, navigation and links (${theme})`, async ({ page, request }, testInfo) => {
@@ -22,11 +22,17 @@ for (const theme of ["light", "dark"]) {
     await expect(plate).toHaveAttribute("aria-pressed", "true");
     await plate.click();
     const stops = home.locator(".stop");
-    await expect(stops).toHaveCount(8);
+    await expect(stops).toHaveCount(7);
+    await expect(home).not.toContainText("IEEE CASS");
+    const overlap = await home.locator(".stop span").evaluateAll((nodes) => {
+      const boxes = nodes.map((n) => n.getBoundingClientRect());
+      return boxes.some((a, i) => boxes.slice(i + 1).some((b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
+    });
+    expect(overlap).toBeFalsy();
     const x = await stops.evaluateAll((ns) => ns.map((n) => parseFloat(n.style.left)));
     expect(x[1]).toBeCloseTo((100 * 83) / 126, 2);
     await home.locator(".range button").last().click();
-    await expect(home.locator(".stop:not([hidden])")).toHaveCount(7);
+    await expect(home.locator(".stop:not([hidden])")).toHaveCount(6);
     const dot = home.locator(".stop[data-n='3'] i");
     if (testInfo.project.name === "desktop") {
       await dot.hover();
@@ -40,7 +46,7 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator("#eventTip")).toBeHidden();
     await home.locator(".range button").first().click();
     await home.locator("#expand").click();
-    await expect(home.locator(".fold[open]")).toHaveCount(5);
+    await expect(home.locator(".fold[open]")).toHaveCount(4);
     await expect(home.locator(".jl-timeline li").first()).toBeVisible();
     await expect(home.locator("#News")).toContainText("ICCD 2025");
     await expect(home.locator("#Publications")).toContainText("PriME");
@@ -51,7 +57,8 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator(".jl-action")).toHaveAttribute("href", "/cv/");
     await expect(home.locator("#News li")).toHaveCount(4);
     await expect(page.locator("#navbar a[href='/news/']")).toHaveCount(1);
-    await expect(home.locator("#Awards .jl-records li").first()).toBeVisible();
+    await expect(home.locator("#Awards")).toHaveCount(0);
+    await expect(home).not.toContainText("Student Design Competition");
     for (const name of ["Talks & Lectures", "Media & Impact", "Blog", "Scholarships & Research Support", "Research Projects"]) {
       await expect(home.getByRole("heading", { name, exact: true })).toHaveCount(0);
     }
