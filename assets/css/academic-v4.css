@@ -558,7 +558,7 @@ body .post-header h1,
 }
 .jl-shell {
   display: grid;
-  grid-template-columns: clamp(215px, 23vw, 365px) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 24.5vw, 395px) minmax(0, 1fr);
   gap: clamp(30px, 6vw, 145px);
   align-items: start;
 }
@@ -799,7 +799,7 @@ body footer.fixed-bottom .container {
   }
   .jl-sidebar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 38%;
+    grid-template-columns: minmax(0, 1fr) 43%;
     gap: 8px;
     position: static;
     overflow: visible;
@@ -1492,8 +1492,8 @@ summary .pulse {
 }
 @media (min-width: 761px) {
   .jl-sidebar .plate {
-    max-width: min(94%, 31vh);
-    margin: 13px auto 19px;
+    max-width: min(98%, 37vh);
+    margin: 9px auto 18px;
   }
   .jl-sidebar .contact nav {
     margin: 5px 0 10px;
@@ -1656,7 +1656,7 @@ summary .pulse {
 }
 .course {
   position: relative;
-  height: 188px;
+  height: clamp(395px, 44vw, 520px);
   color: var(--link);
 }
 .course.ridge {
@@ -1746,9 +1746,75 @@ summary .pulse {
 .race-detail {
   padding-top: 0.5rem;
 }
-.course:not(.ridge) button:nth-of-type(odd) {
-  transform: translate(-50%, calc(-100% - 21px));
+
+.jl-site .jl-abs-panel p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: none;
 }
-.course:not(.ridge) button:nth-of-type(even) {
-  transform: translate(-50%, 21px);
+.race-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 60px);
+}
+.race-pair .race {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.course.ridge {
+  height: clamp(300px, 30vw, 400px);
+  margin-block: auto;
+}
+.course:not(.ridge) button:nth-of-type(1) {
+  transform: translate(-50%, 56px);
+}
+.course:not(.ridge) button:nth-of-type(2) {
+  transform: translate(-52%, calc(-100% - 26px));
+}
+.course:not(.ridge) button:nth-of-type(3) {
+  transform: translate(calc(-100% - 22px), -85%);
+}
+.course:not(.ridge) button:nth-of-type(4) {
+  transform: translate(6px, 12px);
+}
+.course.ridge button {
+  top: 12px;
+  transform: translateX(-50%);
+}
+.race-pair .race-detail {
+  min-height: 4.7rem;
+  display: block;
+  border-top: 1px solid var(--rule);
+}
+.race-detail span {
+  display: block;
+}
+.race small {
+  margin-top: 0.5rem;
+}
+@media (max-width: 820px) {
+  .race-pair {
+    display: block;
+  }
+  .course:not(.ridge) {
+    height: clamp(410px, 118vw, 520px);
+  }
+  .course.ridge {
+    height: 270px;
+  }
+}
+@media (max-width: 760px) {
+  .jl-sidebar .identity p {
+    font-size: clamp(0.72rem, 3.36vw, 0.9rem);
+  }
+  .jl-sidebar .plate {
+    margin: 8px auto 16px;
+  }
+  .jl-sidebar .contact nav {
+    column-gap: 7px;
+  }
+  .jl-sidebar .contact nav a {
+    font-size: clamp(0.74rem, 3.32vw, 0.9rem);
+  }
 }
