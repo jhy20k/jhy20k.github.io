@@ -101,6 +101,14 @@
           for (let i = 0; i < w / step; i++) {
             let x = (i + (j % 2) * 0.5) * step,
               y = j * step;
+            // Compress the grid locally, keeping the timeline axis and markers fixed.
+            if (id === "#waves" && pointerX !== null) {
+              const dx = x - pointerX * w,
+                dy = y - pointerY * h;
+              const influence = Math.exp(-((dx / range) ** 2 + (dy / 42) ** 2));
+              x -= dx * influence * 0.29;
+              y -= dy * influence * 0.22;
+            }
             let r = fn(x / w, y / h) * step;
             if (r > 0.22) {
               ctx.beginPath();
@@ -110,11 +118,16 @@
           }
       }
       const x = pointerX ?? (selected ? (selected.offsetLeft + selected.offsetWidth / 2) / track.clientWidth : -1);
+      const range = Math.min(track.clientWidth * 0.26, 66 + 105 * pointerY);
       if (!waveOnly) field("#strip", 5, (u, v) => 0.54 * u ** 1.4 * (0.88 + 0.12 * Math.cos(v * 6)));
+      const width = track.clientWidth;
       field("#waves", 5, (u, v) => {
         let z = (v - 0.5) * 2,
           a = 0.18 + 0.61 * Math.pow(Math.sin(8 * u + 0.35), 2);
-        return (0.21 + u * 0.19) * Math.exp(-((z / a) ** 2) * 1.75) + 0.33 * Math.exp(-(((u - x) * 14) ** 2 + z * z * 1.6));
+        return (
+          (0.21 + u * 0.19) * Math.exp(-((z / a) ** 2) * 1.75) +
+          (0.22 + 0.15 * pointerY) * Math.exp(-((((u - x) * width) / range) ** 2 + ((v - pointerY) * 2.6) ** 2))
+        );
       });
     }
     const milestones = [
@@ -246,11 +259,13 @@
     window.addEventListener("scroll", positionTip, { passive: true });
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let pointerX = null,
+      pointerY = 0.5,
       frame = 0;
     function follow(event) {
       if (reduced.matches || event.pointerType === "touch") return;
       const rect = track.getBoundingClientRect();
       pointerX = (event.clientX - rect.left) / rect.width;
+      pointerY = Math.max(0.12, Math.min(0.88, (event.clientY - rect.top) / rect.height));
       if (!frame)
         frame = requestAnimationFrame(() => {
           frame = 0;
@@ -260,19 +275,29 @@
     track.addEventListener("pointermove", follow);
     track.addEventListener("pointerleave", () => {
       pointerX = null;
+      pointerY = 0.5;
       draw(pinned, true);
     });
-    rows.forEach((row) => {
+    [...rows, ...tree.querySelectorAll("details")].forEach((row) => {
       const title = row.querySelector("summary"),
-        body = row.querySelector(".fold-body");
-      let origin = 50;
+        body = row.querySelector(".fold-body,ul");
+      let origin = 50,
+        offsetY = 0;
       function locate(e) {
         const r = title.getBoundingClientRect();
         origin = e.type === "click" && !e.detail ? 50 : (100 * (e.clientX - r.left)) / r.width;
+        const y = e.type === "click" && !e.detail ? 0.5 : Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        offsetY = (1 - y) * r.height;
+        title.style.setProperty("--dot", 0.95 + 1.05 * y + "px");
+        title.style.setProperty("--pitch", 7.6 - 2.4 * y + "px");
+        title.style.setProperty("--spread", Math.min(r.width * 0.68, 85 + (140 * origin) / 100) + "px");
+        title.style.setProperty("--diameter", Math.min(670, r.width * 1.3) + "px");
         title.style.setProperty("--px", origin + "%");
         title.style.setProperty("--py", e.type === "click" && !e.detail ? "50%" : e.clientY - r.top + "px");
       }
-      title.addEventListener("pointermove", locate);
+      title.addEventListener("pointermove", (e) => {
+        if (!reduced.matches && e.pointerType !== "touch") locate(e);
+      });
       title.addEventListener("pointerleave", () => {
         title.style.removeProperty("--px");
         title.style.removeProperty("--py");
@@ -283,8 +308,8 @@
         const pulse = document.createElement("span");
         pulse.className = "pulse";
         pulse.setAttribute("aria-hidden", "true");
-        pulse.style.left = "calc(" + origin + "% - 160px)";
-        pulse.style.top = "calc(" + title.style.getPropertyValue("--py") + " - 160px)";
+        pulse.style.setProperty("--px", origin + "%");
+        pulse.style.setProperty("--py", title.style.getPropertyValue("--py"));
         title.append(pulse);
         const wave = pulse.animate(
           [
@@ -298,18 +323,28 @@
       row.addEventListener("toggle", () => {
         body.getAnimations().forEach((a) => a.cancel());
         if (row.open && !row.classList.contains("direct-paper") && !reduced.matches) {
-          const start = "circle(0% at " + origin + "% 0%)",
-            end = "circle(150% at " + origin + "% 0%)";
+          const center = " at " + origin + "% -" + offsetY + "px)";
+          const radius = Math.ceil(Math.hypot((body.scrollWidth * Math.max(origin, 100 - origin)) / 100, body.scrollHeight + offsetY)) + 6;
+          const start = "circle(0px" + center,
+            end = "circle(" + radius + "px" + center;
           body.animate(
             [
               { clipPath: start, opacity: 0.3 },
               { clipPath: end, opacity: 1 },
             ],
-            { duration: 440, easing: "cubic-bezier(.21,.68,.27,1)" }
+            { duration: 510, easing: "cubic-bezier(.21,.68,.27,1)" }
           );
         }
         origin = 50;
+        offsetY = 0;
       });
+    });
+    const cv = document.querySelector(".jl-sidebar .cv");
+    cv.addEventListener("pointermove", (e) => {
+      if (reduced.matches) return;
+      const box = cv.getBoundingClientRect();
+      cv.style.setProperty("--cx", e.clientX - box.left + "px");
+      cv.style.setProperty("--cy", e.clientY - box.top + "px");
     });
     new ResizeObserver(() => draw(active)).observe(track);
     new MutationObserver(() => draw(active)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });

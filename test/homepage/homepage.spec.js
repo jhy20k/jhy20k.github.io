@@ -175,7 +175,19 @@ test("dedicated publications, CV, news and running pages remain available", asyn
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(3);
   }
   await expect(page.locator(".interests-page")).toContainText("Running Records");
-  await expect.poll(() => page.locator(".interests-hero img").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+  await expect(page.locator(".course[data-ready] canvas")).toHaveCount(2);
+  await expect
+    .poll(() =>
+      page.locator(".course canvas").evaluateAll((items) =>
+        items.every((c) =>
+          c
+            .getContext("2d")
+            .getImageData(0, 0, c.width, c.height)
+            .data.some((v) => v > 0)
+        )
+      )
+    )
+    .toBeTruthy();
   const pdf = await request.head("/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf");
   expect(pdf.ok()).toBeTruthy();
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
@@ -183,7 +195,21 @@ test("dedicated publications, CV, news and running pages remain available", asyn
 async function checkPapers(publications) {
   const cards = publications.locator("ol.bibliography > li");
   await expect(cards).toHaveCount(3);
-  await expect(publications.locator(".jl-paper-summary")).toHaveCount(3);
+  const catalog = await publications.evaluate((el) => el.classList.contains("jl-catalog"));
+  await expect(publications.locator(".jl-paper-summary")).toHaveCount(catalog ? 0 : 3);
+  if (catalog) {
+    for (let i = 0; i < 3; i++) {
+      const button = cards.nth(i).locator(".jl-abs-toggle"),
+        panel = cards.nth(i).locator(".jl-abs-panel");
+      await expect(panel).toBeHidden();
+      await button.click();
+      await expect(panel).toBeVisible();
+      await expect(panel).toHaveText(/.{300}/);
+      if (i === 0) await publications.page().screenshot({ path: test.info().outputPath("abstract.png"), fullPage: true });
+      await button.press("Enter");
+      await expect(panel).toBeHidden();
+    }
+  }
   await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
   await expect
     .poll(() => publications.locator("img.preview").evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0)))
@@ -214,7 +240,7 @@ test("Research tree links all three papers across topics", async ({ page }, test
   const tree = page.locator(".interest-tree");
   await expect(tree.locator(".tree-root")).toContainText("3 papers");
   await expect(tree.locator(".paper-count")).toHaveText(["2", "2", "1"]);
-  await expect(tree.locator(".tree-leaf")).toContainText("No papers yet");
+  await expect(tree.locator(".tree-leaf")).toContainText("Ongoing Research");
   for (const branch of ["memory", "compression", "simulation"]) {
     const summary = tree.locator('[data-branch="' + branch + '"] summary');
     if (testInfo.project.name === "mobile") await summary.tap();
@@ -222,14 +248,69 @@ test("Research tree links all three papers across topics", async ({ page }, test
   }
   await expect(tree.locator("li a")).toHaveCount(5);
   await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(2);
-  await tree.screenshot({ path: testInfo.outputPath("interests.png") });
-  const paper = tree.locator('a[href="#lee2025xnc"]');
-  if (testInfo.project.name === "mobile") await paper.tap();
-  else await paper.click();
-  await expect(page.locator("#Research")).toHaveAttribute("open", "");
-  await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+  await tree.screenshot({ animations: "disabled", path: testInfo.outputPath("interests.png") });
+  const links = tree.locator("li a");
+  for (const index of [0, 1, 2, 4, 3]) {
+    const link = links.nth(index);
+    const hash = await link.getAttribute("href");
+    if (testInfo.project.name === "mobile") await link.tap();
+    else await link.click();
+    await expect(page.locator("#Research")).toHaveAttribute("open", "");
+    await expect(page.locator(".paper-selected " + hash)).toBeInViewport();
+    await expect.poll(() => new URL(page.url()).hash).toBe(hash);
+    await expect.poll(() => page.locator(".paper-selected " + hash + " .title").evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(45);
+  }
   await expect(page).toHaveURL(/#lee2025xnc$/);
   await page.screenshot({ path: testInfo.outputPath("selected.png"), animations: "disabled" });
   await page.reload();
   await expect(page.locator(".paper-selected #lee2025xnc")).toBeInViewport();
+});
+
+test("Halftone responds to pointer position and honors reduced motion", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "mobile") {
+    await page.goto("/");
+    const title = page.locator("#Experience summary");
+    await title.tap();
+    await expect(page.locator("#Experience li").first()).toBeVisible();
+    return;
+  }
+  await page.goto("/");
+  const cv = page.locator(".jl-sidebar .cv");
+  await expect(cv).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await cv.hover();
+  await expect.poll(() => cv.evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("cv-ink");
+  await cv.screenshot({ path: testInfo.outputPath("cv-hover.png") });
+  const track = page.locator(".track");
+  await track.scrollIntoViewIfNeeded();
+  const box = await track.boundingBox();
+  const canvas = page.locator("#waves");
+  const draw = async (y) => {
+    await page.mouse.move(box.x + box.width * 0.49, box.y + box.height * y);
+    return canvas.evaluate((el) => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(el.toDataURL())))));
+  };
+  const a = await draw(0.32),
+    b = await draw(0.7);
+  expect(a !== b).toBeTruthy();
+  const summary = page.locator(".branches summary").first();
+  await summary.hover();
+  await expect(summary).toHaveCSS("--px", /[%]/);
+  await summary.click();
+  await expect(page.locator(".branches details").first()).toHaveAttribute("open", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator("#Experience summary").click();
+  expect(await page.locator("#Experience .fold-body").evaluate((el) => el.getAnimations().length)).toBe(0);
+});
+test("Road and trail race markers", async ({ page }, testInfo) => {
+  await page.goto("/running/");
+  await expect(page.locator(".course[data-ready]")).toHaveCount(2);
+  const markers = page.locator(".race button");
+  await expect(markers).toHaveCount(6);
+  for (const button of await markers.all()) {
+    if (testInfo.project.name === "mobile") await button.tap();
+    else await button.hover();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".race-detail")).toContainText([await button.getAttribute("data-event")]);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
+  await page.screenshot({ path: testInfo.outputPath("races.png"), fullPage: true });
 });

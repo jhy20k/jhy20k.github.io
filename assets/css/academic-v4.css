@@ -885,7 +885,7 @@ body footer.fixed-bottom .container {
   }
   .jl-sidebar {
     display: grid;
-    grid-template-columns: 1fr 32%;
+    grid-template-columns: minmax(0, 1fr) 38%;
     gap: 8px;
     position: static;
     overflow: visible;
@@ -1579,7 +1579,7 @@ summary .pulse {
 }
 @media (min-width: 761px) {
   .jl-sidebar .plate {
-    max-width: min(85%, 25vh);
+    max-width: min(94%, 31vh);
     margin: 13px auto 19px;
   }
   .jl-sidebar .contact nav {
@@ -1594,4 +1594,248 @@ summary .pulse {
   transition: none !important;
   block-size: auto !important;
   content-visibility: visible !important;
+}
+
+.tree-leaf small {
+  color: var(--link);
+  white-space: normal;
+  text-align: right;
+}
+.tree-leaf {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.jl-sidebar .plate {
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .jl-sidebar .plate {
+    max-width: 100%;
+  }
+  .jl-sidebar .contact > a:not(.cv) {
+    overflow-wrap: anywhere;
+    font-size: clamp(0.71rem, 3.45vw, 0.87rem);
+  }
+}
+.branches summary {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jl-home .branches summary:hover:before,
+  .jl-home .fold summary:hover:before,
+  .jl-home .branches summary:active:before,
+  .jl-home .fold summary:active:before {
+    display: block;
+    opacity: 0.42;
+    background: radial-gradient(circle, var(--ink) var(--dot, 1.35px), transparent calc(var(--dot, 1.35px) + 0.42px)) center/var(--pitch, 6px)
+      var(--pitch, 6px);
+    mask-image: radial-gradient(ellipse var(--spread, 115px) 120% at var(--px, 55%) var(--py, 50%), #000, transparent);
+  }
+  .jl-home summary .pulse {
+    width: var(--diameter);
+    height: var(--diameter);
+    left: var(--px);
+    top: var(--py);
+    translate: -50% -50%;
+    background-size: var(--pitch, 6px) var(--pitch, 6px);
+  }
+  .branches summary:after {
+    transition: transform 0.25s;
+  }
+  .branches details[open] summary:after {
+    transform: rotate(180deg);
+  }
+}
+.jl-home .jl-sidebar a.cv {
+  background: var(--link);
+  color: var(--bg);
+  border-color: var(--link);
+  font-weight: 600;
+  padding: 8px 18px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
+  text-decoration: none;
+  text-shadow:
+    0 0 3px var(--link),
+    0 0 5px var(--link);
+}
+.jl-home .cv:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--bg) 1.25px, transparent 1.6px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(ellipse 75px 42px at var(--cx, 80%) var(--cy, 50%), black, transparent);
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.jl-home .cv:hover:before,
+.jl-home .cv:focus-visible:before,
+.jl-home .cv:active:before {
+  opacity: 0.52;
+}
+.jl-home .cv:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jl-home .cv:hover:before,
+  .jl-home .cv:focus-visible:before,
+  .jl-home .cv:active:before {
+    animation: cv-ink 1.4s linear infinite;
+  }
+  @keyframes cv-ink {
+    to {
+      background-position: 15px -5px;
+    }
+  }
+}
+.jl-site .jl-abs-toggle {
+  background: var(--soft);
+  color: var(--link);
+  border: 1px solid var(--link);
+  border-radius: 2rem;
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 0.18rem 0.72rem;
+  cursor: pointer;
+}
+.jl-abs-toggle::after {
+  content: " +";
+}
+.jl-abs-toggle[aria-expanded="true"]::after {
+  content: " −";
+}
+.jl-site .jl-abs-toggle:hover,
+.jl-site .jl-abs-toggle[aria-expanded="true"] {
+  background: var(--link);
+  color: var(--bg);
+}
+.jl-site .jl-abs-panel {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--link);
+  background: color-mix(in srgb, var(--soft) 55%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.jl-site .jl-abs-panel p {
+  margin: 0;
+  max-width: 85ch;
+}
+.jl-site .jl-abs-panel a {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+}
+.race {
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  color: var(--fg);
+}
+.race h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+.course {
+  position: relative;
+  height: 188px;
+  color: var(--link);
+}
+.course.ridge {
+  height: clamp(235px, 22vw, 300px);
+}
+.course canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.course button {
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  transform: translate(-50%, calc(-100% - 12px));
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--sub);
+  font: 0.82rem/1.35 var(--mono);
+  padding: 5px;
+  white-space: nowrap;
+  text-align: center;
+  border-radius: 8px;
+}
+.course:not(.ridge) button:nth-of-type(even) {
+  transform: translate(-50%, 12px);
+}
+.course button strong {
+  display: block;
+  font: 600 clamp(1.02rem, 2vw, 1.45rem)/1.27 var(--mono);
+  color: var(--fg);
+  letter-spacing: -0.06em;
+}
+.course button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--link);
+}
+.course button[aria-pressed="true"] strong {
+  color: var(--link);
+}
+.course button:focus-visible {
+  outline: 2px solid var(--link);
+}
+.race-detail {
+  display: flex;
+  gap: 0.5rem 0.95rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  min-height: 2rem;
+}
+.race-detail span,
+.race small {
+  font: 0.8rem/1.5 var(--mono);
+  color: var(--sub);
+}
+.race-detail b {
+  color: var(--link);
+}
+@media (max-width: 600px) {
+  .race-detail {
+    min-height: 4.5rem;
+    gap: 0.1rem 0.75rem;
+  }
+  .race-detail b {
+    width: 100%;
+  }
+  .course button {
+    font-size: 0.74rem;
+  }
+}
+.course:not([data-ready]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.course:not([data-ready]) button:nth-of-type(n) {
+  position: static;
+  transform: none;
+}
+.course button {
+  -webkit-tap-highlight-color: transparent;
+}
+.race-detail {
+  padding-top: 0.5rem;
+}
+.course:not(.ridge) button:nth-of-type(odd) {
+  transform: translate(-50%, calc(-100% - 21px));
+}
+.course:not(.ridge) button:nth-of-type(even) {
+  transform: translate(-50%, 21px);
 }
