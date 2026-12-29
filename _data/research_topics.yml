@@ -1,0 +1,11 @@
+- id: pim
+  label: Processing-in-Memory
+- id: compression
+  label: LLM Compression
+- id: simulation
+  label: Architecture Simulation
+- id: memory
+  label: Memory Systems
+- id: agent
+  label: AI Agent
+  ongoing: true

@@ -1,16 +1,23 @@
 <p class="jl-section-note">* Equal contribution.</p>
 <div class="jl-filters" role="group" aria-label="Filter publications by research topic" hidden>
   <button type="button" class="jl-filter" data-topic="all" aria-pressed="true" aria-controls="jl-publication-list">All</button>
-  <button type="button" class="jl-filter" data-topic="memory" aria-pressed="false" aria-controls="jl-publication-list">
-    Memory Systems &amp; PIM
-  </button>
-  <button type="button" class="jl-filter" data-topic="compression" aria-pressed="false" aria-controls="jl-publication-list">LLM Compression</button>
-  <button type="button" class="jl-filter" data-topic="simulation" aria-pressed="false" aria-controls="jl-publication-list">
-    Architecture &amp; Simulation
-  </button>
+  {% for topic in site.data.research_topics %}
+    <button
+      type="button"
+      class="jl-filter"
+      data-topic="{{ topic.id }}"
+      {% if topic.ongoing %}
+        data-ongoing="true"
+      {% endif %}
+      aria-pressed="false"
+      aria-controls="jl-publication-list"
+    >
+      {{ topic.label }}
+    </button>
+  {% endfor %}
 </div>
 <p class="jl-filter-status" role="status" hidden></p>
 <div id="jl-publication-list" class="publications">
   {% bibliography %}
 </div>
-<script defer src="{{ '/assets/js/academic-papers.js?v=45' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/academic-papers.js?v=47' | relative_url }}"></script>

@@ -149,7 +149,7 @@ for (const theme of ["light", "dark"]) {
     await catalog.getByRole("searchbox").fill("XNC");
     await expect(catalog.getByRole("status")).toHaveText("1 of 3 publications");
     await expect(catalog.locator("#lee2025xnc")).toBeVisible();
-    await catalog.getByRole("button", { name: "Architecture & Simulation" }).click();
+    await catalog.getByRole("button", { name: "Architecture Simulation" }).click();
     await expect(catalog.getByRole("status")).toHaveText("0 of 3 publications");
 
     await page.goto("/news/", { waitUntil: "commit" });
@@ -218,18 +218,30 @@ async function checkPapers(publications) {
     .poll(() => publications.locator("img.preview").evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0)))
     .toBeTruthy();
   const filters = publications.getByRole("group", { name: "Filter publications by research topic" });
-  const memory = filters.getByRole("button", { name: "Memory Systems & PIM", exact: true });
-  await memory.click();
-  await expect(memory).toHaveAttribute("aria-pressed", "true");
-  await expect(publications.getByRole("status")).toHaveText("2 of 3 publications");
-  await expect(publications.locator("#lee2025prime")).toBeVisible();
-  await expect(publications.locator("#lee2025xnc")).toBeHidden();
-  await filters.getByRole("button", { name: "LLM Compression", exact: true }).click();
-  await expect(publications.locator("#lee2025xnc")).toBeVisible();
-  await expect(publications.locator("#hwang2025survey")).toBeHidden();
-  await filters.getByRole("button", { name: "Architecture & Simulation", exact: true }).click();
-  await expect(publications.getByRole("status")).toHaveText("1 of 3 publications");
-  await expect(publications.locator("#hwang2025survey")).toBeVisible();
+  const topics = [
+    ["All", ["lee2025prime", "lee2025xnc", "hwang2025survey"]],
+    ["Processing-in-Memory", ["lee2025prime"]],
+    ["LLM Compression", ["lee2025prime", "lee2025xnc"]],
+    ["Architecture Simulation", ["hwang2025survey"]],
+    ["Memory Systems", ["lee2025prime", "hwang2025survey"]],
+    ["AI Agent", []],
+  ];
+  await expect(filters.getByRole("button")).toHaveText(topics.map(([label]) => label));
+  for (const [label, ids] of topics) {
+    const button = filters.getByRole("button", { name: label, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(filters.locator('[aria-pressed="true"]')).toHaveCount(1);
+    await expect(publications.getByRole("status")).toHaveText(
+      ids.length + " of 3 publications" + (label === "AI Agent" ? " · Ongoing Research" : "")
+    );
+    for (const id of topics[0][1]) {
+      const entry = publications.locator("#" + id);
+      if (ids.includes(id)) await expect(entry).toBeVisible();
+      else await expect(entry).toBeHidden();
+    }
+  }
+  if (catalog) await publications.page().screenshot({ path: test.info().outputPath("ongoing.png"), fullPage: true });
   await filters.getByRole("button", { name: "All", exact: true }).click();
   await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
   const bib = publications.getByRole("button", { name: "Bib", exact: true }).first();

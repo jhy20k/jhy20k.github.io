@@ -19,11 +19,13 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 <nav><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username | strip }}/">LinkedIn</a><a href="https://x.com/j_h__lee">X</a></nav><h3 class="interests" id="interests">Research Interests</h3><div class="interest-tree" aria-labelledby="interests">
   <div class="tree-root">Computer Architecture<small>HW/SW Co-Design</small></div>
   <div class="branches">
-    <details data-branch="pim"><summary>Processing-in-Memory</summary></details>
-    <details data-branch="compression"><summary>LLM Compression</summary></details>
-    <details data-branch="simulation"><summary>Architecture Simulation</summary></details>
-    <details data-branch="memory"><summary>Memory Systems</summary></details>
-    <div class="tree-leaf">AI Agent<small>Ongoing Research</small></div>
+    {% for topic in site.data.research_topics %}
+      {% if topic.ongoing %}
+        <div class="tree-leaf">{{ topic.label }}<small>Ongoing Research</small></div>
+      {% else %}
+        <details data-branch="{{ topic.id }}"><summary>{{ topic.label }}</summary></details>
+      {% endif %}
+    {% endfor %}
   </div>
 </div>
 <a class="cv jl-action" href="/cv/">Curriculum Vitae</a></div></aside>

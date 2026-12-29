@@ -113,7 +113,9 @@
       if (year && year.matches("h2.bibliography")) year.hidden = group.hidden;
     });
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.topic === topic)));
-    status.textContent = count + " of " + cards.length + " publications";
+    const ongoing = buttons.some((button) => button.dataset.topic === topic && button.dataset.ongoing === "true");
+    const hasPublishedWork = cards.some((card) => (card.dataset.topics || "").split(" ").includes(topic));
+    status.textContent = count + " of " + cards.length + " publications" + (ongoing && !hasPublishedWork ? " · Ongoing Research" : "");
   }
   buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.topic)));
   window.addEventListener("hashchange", () => {
