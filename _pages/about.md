@@ -6,7 +6,7 @@ nav: false
 description: Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design.
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=44' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=45' | relative_url }}">
 
 {% assign cv = site.data.cv.cv %}
 {% assign cv_sections = cv.sections %}
@@ -19,9 +19,10 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 <nav><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username | strip }}/">LinkedIn</a><a href="https://x.com/j_h__lee">X</a></nav><h3 class="interests" id="interests">Research Interests</h3><div class="interest-tree" aria-labelledby="interests">
   <div class="tree-root">Computer Architecture<small>HW/SW Co-Design</small></div>
   <div class="branches">
-    <details data-branch="memory"><summary>Memory Systems &amp; PIM</summary></details>
-    <details data-branch="compression"><summary><span>LLM Inference<small>LLM Compression</small></span></summary></details>
+    <details data-branch="pim"><summary>Processing-in-Memory</summary></details>
+    <details data-branch="compression"><summary>LLM Compression</summary></details>
     <details data-branch="simulation"><summary>Architecture Simulation</summary></details>
+    <details data-branch="memory"><summary>Memory Systems</summary></details>
     <div class="tree-leaf">AI Agent<small>Ongoing Research</small></div>
   </div>
 </div>
@@ -92,4 +93,4 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   </div>
 </div>
 
-<script defer src="/assets/js/halftone-v4.js?v=41"></script>
+<script defer src="/assets/js/halftone-v4.js?v=45"></script>

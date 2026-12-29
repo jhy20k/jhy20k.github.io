@@ -613,9 +613,8 @@ body .post-header h1,
 .jl-sidebar {
   position: sticky;
   top: 4.6rem;
-  max-height: calc(100dvh - 5rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
+  max-height: none;
+  overflow: visible;
   overflow-wrap: anywhere;
 }
 .jl-sidebar h1 {
@@ -1291,7 +1290,7 @@ summary .pulse {
 }
 
 .jl-sidebar {
-  overflow-x: hidden;
+  overflow: visible;
 }
 .jl-sidebar .plate {
   max-width: min(89%, 30vh);
@@ -1579,7 +1578,7 @@ summary .pulse {
 }
 @media (min-width: 761px) {
   .jl-sidebar .plate {
-    max-width: min(98%, 37vh);
+    max-width: min(96%, 35vh);
     margin: 9px auto 18px;
   }
   .jl-sidebar .contact nav {
@@ -1904,4 +1903,18 @@ summary .pulse {
   .jl-sidebar .contact nav a {
     font-size: clamp(0.74rem, 3.32vw, 0.9rem);
   }
+}
+
+/* Keep the profile in view while it fits, and let the document scroll when the tree grows. */
+@media (min-width: 761px) {
+  .jl-home .jl-sidebar {
+    position: sticky;
+    top: min(4.6rem, calc(100dvh - var(--jl-sidebar-height, 0px) - 1rem));
+    align-self: start;
+    max-height: none;
+    overflow: visible;
+  }
+}
+.jl-home .jl-sidebar {
+  scrollbar-color: var(--rule) transparent;
 }
