@@ -6,11 +6,12 @@ nav: true
 nav_order: 3
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=42' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css?v=44' | relative_url }}">
 
 <div class="jl-site interests-page">
 
 <h1>Running Records</h1>
+<div class="race-pair">
 <section class="race">
   <h2>Road Running</h2>
   <div class="course">
@@ -21,6 +22,7 @@ nav_order: 3
     <button type="button" data-km="42.195" data-event="2026 Seoul Marathon" data-date="2026-03-15" aria-pressed="true">42.195 km<strong>4:06:35</strong></button>
   </div>
   <div class="race-detail" role="status">2026 Seoul Marathon · 2026-03-15</div>
+  <small>Chuncheon Marathon course outline · Records from separate races.</small>
 </section>
 <section class="race">
   <h2>Trail Running</h2>
@@ -30,7 +32,8 @@ nav_order: 3
     <button type="button" data-km="42.2" data-gain="1910" data-event="2026 Untangodo Skyrace · 50K" data-date="2026-06-14" aria-pressed="true">42.2 km<strong>7:16:13</strong>+1,910 m</button>
   </div>
   <div class="race-detail" role="status">2026 Untangodo Skyrace · 50K · 2026-06-14</div>
-  <small>Peak heights represent total elevation gain for each race. The ridgeline is illustrative.</small>
+  <small>Untangodo 42.2 km profile · Jangsu is shown at its race distance.</small>
 </section>
 </div>
-<script defer src="{{ '/assets/js/race-profile.js' | relative_url }}"></script>
+</div>
+<script defer src="{{ '/assets/js/race-profile.js?v=43' | relative_url }}"></script>
