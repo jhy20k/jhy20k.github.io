@@ -1,0 +1,15 @@
+{% assign recent_news = site.news | sort: 'date' | reverse %}
+<ul class="jl-news">
+  {% for item in recent_news %}
+    <li>
+      <time class="jl-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+      <div>
+        {% if item.inline %}
+          {{ item.content | replace: ':smile:', '' | replace: ':sparkles:', '' | replace: ':mortar_board:', '' | replace: '💼', '' | markdownify }}
+        {% else %}
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
