@@ -16,7 +16,16 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 <aside class="jl-sidebar" aria-label="Profile"><div class="identity"><h1>Junghyeok Lee</h1><p>Ph.D. Student · SEOULTECH</p></div>
 <div class="plate"><img class="jl-portrait" src="/assets/img/jhlee.jpg" fetchpriority="high" alt="Junghyeok Lee in a mountain valley"></div>
 <div class="contact"><p>Contact</p><a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-<nav><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username | strip }}/">LinkedIn</a><a href="https://x.com/j_h__lee">X</a></nav><h3 class="interests" id="interests">Research Interests</h3><div class="tags" aria-labelledby="interests"><span>Computer Architecture</span><span>Memory Systems</span><span>PIM</span><span>LLM Inference</span><span>LLM Compression</span><span>HW/SW Co-Design</span><span>AI Agent</span></div><a class="cv jl-action" href="/cv/">Curriculum Vitae</a></div></aside>
+<nav><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username | strip }}/">LinkedIn</a><a href="https://x.com/j_h__lee">X</a></nav><h3 class="interests" id="interests">Research Interests</h3><div class="interest-tree" aria-labelledby="interests">
+  <div class="tree-root">Computer Architecture<small>HW/SW Co-Design</small></div>
+  <div class="branches">
+    <details data-branch="memory"><summary>Memory Systems &amp; PIM</summary></details>
+    <details data-branch="compression"><summary><span>LLM Inference<small>LLM Compression</small></span></summary></details>
+    <details data-branch="simulation"><summary>Architecture Simulation</summary></details>
+    <div class="tree-leaf">AI Agent<small>No papers yet</small></div>
+  </div>
+</div>
+<a class="cv jl-action" href="/cv/">Curriculum Vitae</a></div></aside>
 <div class="jl-main">
 <div id="Introduction"><div class="heading"><h2>About me</h2><canvas id="strip" width="480" height="72" aria-hidden="true"></canvas></div><p>I am a Ph.D. student in the Department of Electrical and Information Engineering at <a href="https://www.seoultech.ac.kr/">Seoul National University of Science and Technology</a> (SEOULTECH), Korea, where I am a member of Prof. <a href="https://idsl.seoultech.ac.kr/?p=people#Prof">Hyun Kim</a>’s <a href="https://idsl.seoultech.ac.kr/index.php">IDSL Lab</a>.</p><p>My research focuses on memory architectures that enable AI systems to realize the full potential of advances in models and algorithms. I study how memory bottlenecks limit the accuracy, performance, and energy efficiency of AI inference, and how hardware–software co-design can overcome these limitations.</p><p>My recent work explores lossless compression, quantization, and processing-in-memory (PIM) for efficient large language model (LLM) inference. My current research extends these efforts to heterogeneous memory hierarchies for server and on-device AI systems, with a particular focus on enabling accurate, responsive, and energy-efficient AI agents through workload-driven architectural design and simulation.</p>
 <div class="journey" role="group" aria-label="Academic timeline" hidden>
