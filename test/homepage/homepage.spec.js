@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+test.use({ baseURL: "https://jhy20k.github.io/" });
 const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications"];
 
 for (const theme of ["light", "dark"]) {
@@ -7,6 +8,7 @@ for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
     await page.addInitScript((setting) => localStorage.setItem("theme", setting), theme);
     const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(new URL(response.url()).host).toBe("jhy20k.github.io");
     expect(response.ok()).toBeTruthy();
 
     const home = page.locator(".jl-home");
@@ -347,4 +349,44 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: testInfo.outputPath("races.png"), fullPage: true });
+});
+
+test("published timeline, accordion animation, touch and reduced motion", async ({ page }, testInfo) => {
+  const faults = [];
+  page.on("pageerror", (e) => faults.push(e.message));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const photo = page.locator(".jl-portrait");
+  await expect(photo).toBeVisible();
+  const bounds = await photo.boundingBox();
+  console.log("PORTRAIT", testInfo.project.name, bounds.width, bounds.height);
+  expect(bounds.width).toBeGreaterThan({ "wide-desktop": 334, desktop: 279, laptop: 221, tablet: 201, mobile: 135 }[testInfo.project.name]);
+  expect(Math.abs(bounds.width - bounds.height)).toBeLessThan(2);
+  await expect(page.locator(".contact")).toBeVisible();
+  await page.locator(".jl-sidebar").screenshot({ path: testInfo.outputPath("portrait.png"), animations: "disabled" });
+  const track = page.locator(".track");
+  await expect(track).toBeVisible();
+  const mobile = testInfo.project.name === "mobile";
+  const markers = track.locator(".stop");
+  for (let i = 0; i < 5; i++) {
+    const stop = markers.nth(i);
+    if (mobile) await stop.tap();
+    else await stop.hover();
+    await expect(page.locator("#eventTip")).toBeVisible();
+    await expect(page.locator("#eventTip time")).toHaveText(await stop.locator("time").innerText());
+    const rect = await page.locator("#eventTip").boundingBox();
+    expect(rect.x).toBeGreaterThanOrEqual(0);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
+  }
+  await page.keyboard.press("Escape");
+  const title = page.locator("#Experience summary");
+  if (mobile) await title.tap();
+  else await title.click();
+  await expect(page.locator("#Experience")).toHaveAttribute("open", "");
+  await expect(page.locator("#Experience li").first()).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("experience.png"), animations: "disabled" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator("#Education summary").click();
+  await expect(page.locator("#Education")).toHaveAttribute("open", "");
+  expect(await page.locator("#Education .fold-body").evaluate((el) => el.getAnimations().length)).toBe(0);
+  expect(faults).toEqual([]);
 });
