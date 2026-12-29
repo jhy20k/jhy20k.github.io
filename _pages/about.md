@@ -2,8 +2,7 @@
 layout: page
 title: Home
 permalink: /
-nav: true
-nav_order: 0
+nav: false
 description: Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design.
 ---
 
@@ -14,7 +13,7 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
 
   .jl-home {
     --jl-ink: var(--global-text-color, #182b3a);
-    --jl-muted: var(--global-text-color-light, #526373);
+    --jl-muted: #526373;
     --jl-rule: var(--global-divider-color, #dbe3e8);
     --jl-accent: #245b79;
     --jl-soft: #f3f7fa;
@@ -29,6 +28,7 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   html.dark .jl-home,
   body.dark .jl-home {
     --jl-accent: #8fc9e6;
+    --jl-muted: #b5c2cc;
     --jl-soft: #26323e;
   }
 
@@ -93,7 +93,7 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   .jl-sidebar {
     position: sticky;
     top: 5.5rem;
-    max-height: calc(100vh - 6.5rem);
+    max-height: calc(100vh - 8rem);
     overflow-y: auto;
     scrollbar-width: thin;
     min-width: 0;
@@ -350,6 +350,28 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
     list-style: none;
   }
 
+  /* The theme's legacy .row uses negative gutters; keep bibliography cards inside the new grid. */
+  .jl-home .publications ol.bibliography .row {
+    display: grid;
+    grid-template-columns: minmax(0, 94px) minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    margin: 0;
+  }
+
+  .jl-home .publications ol.bibliography .row > div {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .jl-home .publications pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   @media (max-width: 820px) {
     .jl-shell {
       grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
@@ -418,6 +440,11 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
       grid-template-columns: 1fr;
     }
 
+    .jl-home .publications ol.bibliography .row {
+      grid-template-columns: minmax(0, 72px) minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+
     .jl-timeline li,
     .jl-records li {
       grid-template-columns: 1fr;
@@ -464,15 +491,6 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
           </li>
         </ul>
       </div>
-      <div class="jl-sidebar-interests">
-        <div class="jl-sidebar-heading">Research Interests</div>
-        <ul class="jl-interests">
-          <li>Computer Architecture</li>
-          <li>Memory Systems &amp; PIM</li>
-          <li>LLM Inference &amp; Serving</li>
-          <li>Hardware–Software Co-Design</li>
-        </ul>
-      </div>
       <nav class="jl-sidebar-nav" aria-label="On this page">
         <div class="jl-sidebar-heading">On this page</div>
         <ul class="jl-index">
@@ -487,6 +505,15 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
           {% endif %}
         </ul>
       </nav>
+      <div class="jl-sidebar-interests">
+        <div class="jl-sidebar-heading">Research Interests</div>
+        <ul class="jl-interests">
+          <li>Computer Architecture</li>
+          <li>Memory Systems &amp; PIM</li>
+          <li>LLM Inference &amp; Serving</li>
+          <li>Hardware–Software Co-Design</li>
+        </ul>
+      </div>
     </aside>
 
     <div class="jl-main">

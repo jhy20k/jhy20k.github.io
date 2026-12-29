@@ -11,6 +11,7 @@ for (const theme of ["light", "dark"]) {
 
     const home = page.locator(".jl-home");
     await expect(home).toBeVisible();
+    await expect(page.locator("#navbar .navbar-menu-list a[href='/']")).toHaveCount(1);
     await expect(home.getByRole("heading", { name: "Junghyeok Lee", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Education", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Experience", exact: true })).toBeVisible();
@@ -31,6 +32,8 @@ for (const theme of ["light", "dark"]) {
       await expect(home.locator(`.jl-index a[href="#${id}"]`)).toBeVisible();
     }
     await expect.poll(() => home.locator(".jl-portrait").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+
+    await page.screenshot({ path: testInfo.outputPath("homepage.png"), fullPage: true, animations: "disabled" });
 
     const layout = await home.evaluate((node) => {
       const sidebar = node.querySelector(".jl-sidebar").getBoundingClientRect();
@@ -64,21 +67,13 @@ for (const theme of ["light", "dark"]) {
       expect(result.ok(), `local link: ${href}`).toBeTruthy();
     }
 
-    await page.screenshot({ path: testInfo.outputPath("homepage.png"), fullPage: true, animations: "disabled" });
-
     await home.locator('.jl-index a[href="#Publications"]').click();
     await expect(page).toHaveURL(/#Publications$/);
     await expect(home.locator("#Publications h2").first()).toBeInViewport();
     const bib = home.locator("#Publications").getByRole("button", { name: "Bib", exact: true }).first();
     await expect(bib).toBeVisible();
     await bib.click();
-    await expect(
-      home
-        .locator("#Publications")
-        .getByText(/@inproceedings\s*\{/i)
-        .filter({ visible: true })
-        .first()
-    ).toBeVisible();
+    await expect(home.locator("#Publications div.bibtex").first()).toBeVisible();
   });
 }
 
