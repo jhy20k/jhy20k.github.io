@@ -603,7 +603,7 @@ body .post-header h1,
 }
 .jl-shell {
   display: grid;
-  grid-template-columns: clamp(215px, 23vw, 365px) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 24.5vw, 395px) minmax(0, 1fr);
   gap: clamp(30px, 6vw, 145px);
   align-items: start;
 }
@@ -885,7 +885,7 @@ body footer.fixed-bottom .container {
   }
   .jl-sidebar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 38%;
+    grid-template-columns: minmax(0, 1fr) 43%;
     gap: 8px;
     position: static;
     overflow: visible;
@@ -1579,8 +1579,8 @@ summary .pulse {
 }
 @media (min-width: 761px) {
   .jl-sidebar .plate {
-    max-width: min(94%, 31vh);
-    margin: 13px auto 19px;
+    max-width: min(98%, 37vh);
+    margin: 9px auto 18px;
   }
   .jl-sidebar .contact nav {
     margin: 5px 0 10px;
@@ -1889,5 +1889,19 @@ summary .pulse {
   }
   .course.ridge {
     height: 270px;
+  }
+}
+@media (max-width: 760px) {
+  .jl-sidebar .identity p {
+    font-size: clamp(0.72rem, 3.36vw, 0.9rem);
+  }
+  .jl-sidebar .plate {
+    margin: 8px auto 16px;
+  }
+  .jl-sidebar .contact nav {
+    column-gap: 7px;
+  }
+  .jl-sidebar .contact nav a {
+    font-size: clamp(0.74rem, 3.32vw, 0.9rem);
   }
 }
