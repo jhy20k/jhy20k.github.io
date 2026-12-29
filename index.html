@@ -1,24 +1,486 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Junghyeok Lee </title> <meta name="author" content="Junghyeok Lee"> <meta name="description" content="A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. "> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Junghyeok Lee </title> <meta name="author" content="Junghyeok Lee"> <meta name="description" content="Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design."> <meta name="keywords" content="Junghyeok Lee, SEOULTECH, computer architecture, memory systems, processing-in-memory, LLM inference, AI hardware, hardware-software co-design"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 930px;
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8F%83&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://jhy20k.github.io/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/running/">🏃 </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> Junghyeok Lee </h1> <p class="desc"></p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/jhlee-480.webp 480w,/assets/img/jhlee-800.webp 800w,/assets/img/jhlee-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/jhlee.jpg?v=e46499198f539b159ca34b1a6d7be639" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="jhlee.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> </div> <div class="clearfix"> <p>I am a Ph.D. student in the Department of Electrical and Information Engineering at <a href="https://www.seoultech.ac.kr/" rel="external nofollow noopener" target="_blank">Seoul National University of Science and Technology</a> (SEOULTECH), Korea, where I am a member of Prof. <a href="https://idsl.seoultech.ac.kr/?p=people#Prof" rel="external nofollow noopener" target="_blank">Hyun Kim</a>’s <a href="https://idsl.seoultech.ac.kr/index.php" rel="external nofollow noopener" target="_blank">IDSL Lab</a>.</p> <p>My research focuses on memory architectures that enable AI systems to realize the full potential of advances in models and algorithms. I study how memory bottlenecks limit the accuracy, performance, and energy efficiency of AI inference, and how hardware–software co-design can overcome these limitations.</p> <p>My recent work explores lossless compression, quantization, and processing-in-memory (PIM) for efficient large language model (LLM) inference. My current research extends these efforts to heterogeneous memory hierarchies for server and on-device AI systems, with a particular focus on enabling accurate, responsive, and energy-efficient AI agents through workload-driven architectural design and simulation.</p> </div> <h2> <a href="/news/" style="color: inherit">news</a> </h2> <div class="news"> <div class="table-responsive" style="max-height: 60vw"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Sep 01, 2026</th> <td> Started my Ph.D. studies in Prof. Hyun Kim’s IDSL Lab at SEOULTECH. <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20"> </td> </tr> <tr> <th scope="row" style="width: 20%">Jan 01, 2026</th> <td> Joined Korea Electronics Technology Institute (<a href="https://www.keti.re.kr/main/main.php" rel="external nofollow noopener" target="_blank">KETI</a>), SoC Platform Research Center, as a Researcher. 💼 </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 21, 2025</th> <td> Completed my M.S. degree in Prof. Hyun Kim’s IDSL Lab at SEOULTECH. <img class="emoji" title=":mortar_board:" alt=":mortar_board:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f393.png" height="20" width="20"> </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 02, 2025</th> <td> Our <a href="https://ieeexplore.ieee.org/abstract/document/11310872" rel="external nofollow noopener" target="_blank">paper</a> PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs was accepted to ICCD 2026. <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> </td> </tr> </table> </div> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#60A5FA"> <a href="https://www.iccd-conf.com/" rel="external nofollow noopener" target="_blank">ICCD</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/iccd.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="iccd.png" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="lee2025prime" class="col-sm-8"> <div class="title">PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs</div> <div class="author"> <em>Junghyeok Lee<sup>*</sup></em>, Jihoon Jang<sup>*</sup>, and Hyun Kim <i class="fa-solid fa-circle-info ml-1" data-toggle="popover" data-placement="top" data-html="true" data-content="* Equal contribution"> </i> </div> <div class="periodical"> <em>In 2025 IEEE 43rd International Conference on Computer Design (ICCD)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://ieeexplore.ieee.org/abstract/document/11310872/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">lee2025prime</span><span class="p">,</span>
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">Home <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/running/">🏃 </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Home</h1> <p class="post-description">Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design.</p> </header> <article> <style>
+  body:has(.jl-home) .post-header {
+    display: none;
+  }
+
+  .jl-home {
+    --jl-ink: var(--global-text-color, #182b3a);
+    --jl-muted: #526373;
+    --jl-rule: var(--global-divider-color, #dbe3e8);
+    --jl-accent: #245b79;
+    --jl-soft: #f3f7fa;
+    --jl-surface: var(--global-bg-color, #fff);
+    color: var(--jl-ink);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    padding: 1.25rem 0 2.5rem;
+  }
+
+  html[data-theme="dark"] .jl-home,
+  html.dark .jl-home,
+  body.dark .jl-home {
+    --jl-accent: #8fc9e6;
+    --jl-muted: #b5c2cc;
+    --jl-soft: #26323e;
+  }
+
+  .jl-home a {
+    color: var(--jl-accent);
+    text-underline-offset: 3px;
+  }
+
+  .jl-home a:focus-visible {
+    outline: 2px solid var(--jl-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .jl-home h1,
+  .jl-home h2,
+  .jl-home h3,
+  .jl-home p {
+    margin-top: 0;
+  }
+
+  .jl-home h1,
+  .jl-home h2,
+  .jl-home h3 {
+    color: var(--jl-ink);
+  }
+
+  .jl-home h1 {
+    font-size: clamp(2.2rem, 5vw, 3.15rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    margin-bottom: 0.5rem;
+  }
+
+  .jl-home h2 {
+    font-size: 1.52rem;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+
+  .jl-home h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+  }
+
+  .jl-home p {
+    margin-bottom: 0.9rem;
+  }
+
+  .jl-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 215px) minmax(0, 1fr);
+    gap: 2.6rem;
+    align-items: start;
+  }
+
+  .jl-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    min-width: 0;
+    padding-right: 0.2rem;
+  }
+
+  .jl-portrait {
+    display: block;
+    width: 100%;
+    max-width: 215px;
+    height: auto;
+    border: 1px solid var(--jl-rule);
+    border-radius: 7px;
+  }
+
+  .jl-profile-name {
+    font-size: 1.32rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 1rem 0 0.2rem;
+  }
+
+  .jl-profile-meta {
+    font-size: 0.88rem;
+    color: var(--jl-muted);
+    line-height: 1.5;
+  }
+
+  .jl-sidebar-heading {
+    color: var(--jl-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.085em;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 1.35rem 0 0.45rem;
+  }
+
+  .jl-contact,
+  .jl-interests,
+  .jl-index,
+  .jl-timeline,
+  .jl-news,
+  .jl-records {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jl-contact li,
+  .jl-interests li,
+  .jl-index li {
+    padding: 0.16rem 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .jl-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .jl-contact-links a {
+    white-space: nowrap;
+  }
+
+  .jl-index {
+    border-top: 1px solid var(--jl-rule);
+    padding-top: 0.7rem;
+  }
+
+  .jl-index a {
+    display: inline-block;
+    color: var(--jl-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .jl-index a:hover,
+  .jl-index a:focus-visible {
+    color: var(--jl-accent);
+    text-decoration: underline;
+  }
+
+  .jl-main {
+    min-width: 0;
+  }
+
+  .jl-section {
+    scroll-margin-top: 5.5rem;
+    padding: 1.7rem 0;
+    border-top: 1px solid var(--jl-rule);
+  }
+
+  .jl-section:first-child {
+    border: 0;
+    padding-top: 0;
+  }
+
+  .jl-subtitle {
+    color: var(--jl-muted);
+    font-size: 1.08rem;
+    line-height: 1.5;
+    margin-bottom: 1.15rem;
+  }
+
+  .jl-lead {
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .jl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.15rem 0 1.5rem;
+  }
+
+  .jl-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--jl-rule);
+    border-radius: 5px;
+    text-decoration: none;
+  }
+
+  .jl-action:hover {
+    background: var(--jl-soft);
+    border-color: var(--jl-accent);
+    text-decoration: none;
+  }
+
+  .jl-timeline {
+    margin-bottom: 1.25rem;
+  }
+
+  .jl-timeline:last-child {
+    margin-bottom: 0;
+  }
+
+  .jl-timeline li,
+  .jl-records li {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 0.95rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--jl-rule);
+  }
+
+  .jl-timeline li:last-child,
+  .jl-records li:last-child {
+    border-bottom: 0;
+  }
+
+  .jl-date {
+    color: var(--jl-muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.16rem;
+  }
+
+  .jl-entry-title {
+    font-weight: 650;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    margin-bottom: 0.12rem;
+  }
+
+  .jl-entry-detail,
+  .jl-section-note {
+    color: var(--jl-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .jl-news li {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: baseline;
+    padding: 0.4rem 0;
+  }
+
+  .jl-news p {
+    margin: 0;
+    font-size: 0.91rem;
+  }
+
+  .jl-heading-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.8rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .jl-heading-row h2 {
+    margin-bottom: 0.55rem;
+  }
+
+  .jl-more {
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .jl-research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.1rem;
+  }
+
+  .jl-research-card {
+    border: 1px solid var(--jl-rule);
+    border-left: 3px solid var(--jl-accent);
+    border-radius: 5px;
+    padding: 0.9rem 1rem;
+  }
+
+  .jl-research-card p {
+    color: var(--jl-muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .jl-research-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .jl-home .publications {
+    margin-top: 1.1rem;
+  }
+
+  .jl-home .publications h2.bibliography {
+    font-size: 1rem;
+    color: var(--jl-muted);
+    margin: 0.7rem 0;
+  }
+
+  .jl-home .publications ol.bibliography {
+    padding-left: 0;
+  }
+
+  .jl-home .publications ol.bibliography > li {
+    list-style: none;
+  }
+
+  /* The theme's legacy .row uses negative gutters; keep bibliography cards inside the new grid. */
+  .jl-home .publications ol.bibliography .row {
+    display: grid;
+    grid-template-columns: minmax(0, 94px) minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    margin: 0;
+  }
+
+  .jl-home .publications ol.bibliography .row > div {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .jl-home .publications pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 820px) {
+    .jl-shell {
+      grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .jl-home {
+      padding-top: 0.5rem;
+    }
+
+    .jl-shell {
+      display: block;
+    }
+
+    .jl-sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+      display: grid;
+      grid-template-columns: 106px minmax(0, 1fr);
+      gap: 0 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--jl-rule);
+    }
+
+    .jl-portrait {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .jl-profile {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .jl-profile-name {
+      margin-top: 0;
+    }
+
+    .jl-profile .jl-sidebar-heading {
+      margin-top: 0.7rem;
+    }
+
+    .jl-sidebar-interests {
+      display: none;
+    }
+
+    .jl-sidebar-nav {
+      grid-column: 1 / -1;
+      margin-top: 0.6rem;
+    }
+
+    .jl-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.9rem;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .jl-research-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .jl-home .publications ol.bibliography .row {
+      grid-template-columns: minmax(0, 72px) minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+
+    .jl-timeline li,
+    .jl-records li {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+
+    .jl-section {
+      scroll-margin-top: 5rem;
+    }
+  }
+
+  @media print {
+    .jl-sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .jl-sidebar-nav,
+    .jl-actions {
+      display: none;
+    }
+  }
+</style> <div class="jl-home"> <div class="jl-shell"> <aside class="jl-sidebar" aria-label="Profile and section navigation"> <img class="jl-portrait" src="/assets/img/jhlee.jpg" alt="Portrait of Junghyeok Lee" fetchpriority="high"> <div class="jl-profile"> <div class="jl-profile-name">Junghyeok Lee</div> <div class="jl-profile-meta">Ph.D. Student<br>Electrical and Information Engineering<br>SEOULTECH · Seoul, Korea</div> <div class="jl-sidebar-heading">Contact</div> <ul class="jl-contact"> <li><a href="mailto:ljhy20k@seoultech.ac.kr">ljhy20k@seoultech.ac.kr</a></li> <li class="jl-contact-links"> <a href="https://scholar.google.com/citations?user=TQnskAwAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a> <a href="https://github.com/jhy20k" rel="external nofollow noopener" target="_blank">GitHub</a> <a href="https://www.linkedin.com/in/junghyeok-lee-baa84b35a/" rel="external nofollow noopener" target="_blank">LinkedIn</a> </li> </ul> </div> <nav class="jl-sidebar-nav" aria-label="On this page"> <div class="jl-sidebar-heading">On this page</div> <ul class="jl-index"> <li><a href="#Introduction">Introduction</a></li> <li><a href="#News">Latest News</a></li> <li><a href="#Research">Research</a></li> <li><a href="#Publications">Publications</a></li> <li><a href="#Projects">Projects</a></li> <li><a href="#Awards">Awards &amp; Funding</a></li> </ul> </nav> <div class="jl-sidebar-interests"> <div class="jl-sidebar-heading">Research Interests</div> <ul class="jl-interests"> <li>Computer Architecture</li> <li>Memory Systems &amp; PIM</li> <li>LLM Inference &amp; Serving</li> <li>Hardware–Software Co-Design</li> </ul> </div> </aside> <div class="jl-main"> <section id="Introduction" class="jl-section" aria-labelledby="jl-intro-heading"> <h1 id="jl-intro-heading">Junghyeok Lee</h1> <p class="jl-subtitle">Ph.D. Student · Computer Architecture &amp; AI Systems</p> <p class="jl-lead"> I am a Ph.D. student in the Department of Electrical and Information Engineering at <a href="https://www.seoultech.ac.kr/" rel="external nofollow noopener" target="_blank">Seoul National University of Science and Technology (SEOULTECH)</a>, advised by Prof. <a href="https://idsl.seoultech.ac.kr/?p=people#Prof" rel="external nofollow noopener" target="_blank">Hyun Kim</a> in the <a href="https://idsl.seoultech.ac.kr/index.php" rel="external nofollow noopener" target="_blank">Intelligent Digital System Design Lab (IDSL)</a>. </p> <p> My research focuses on <strong>memory-centric AI systems</strong>: understanding how memory bottlenecks limit AI inference, and designing hardware–software co-optimizations that improve performance and energy efficiency while preserving model accuracy. I am particularly interested in memory architectures for large language models and AI agents, across both server and on-device systems. </p> <div class="jl-actions"> <a class="jl-action" href="/cv/">Curriculum Vitae</a> <a class="jl-action" href="/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf">CV PDF</a> <a class="jl-action" href="https://scholar.google.com/citations?user=TQnskAwAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a> </div> <h3>Education</h3> <ul class="jl-timeline"> <li> <div class="jl-date">2026.09 - Present</div> <div> <div class="jl-entry-title">Ph.D. Student, Electrical and Information Engineering</div> <div class="jl-entry-detail">Seoul National University of Science and Technology</div> <div class="jl-entry-detail">Advisor: Hyun Kim</div> </div> </li> <li> <div class="jl-date">2023.09 - 2025.08</div> <div> <div class="jl-entry-title">Master of Science, Electrical and Information Engineering</div> <div class="jl-entry-detail">Seoul National University of Science and Technology</div> <div class="jl-entry-detail">Advisor: Hyun Kim</div> </div> </li> <li> <div class="jl-date">2016.03 - 2023.02</div> <div> <div class="jl-entry-title">Bachelor of Science, Electronic Physics</div> <div class="jl-entry-detail">Hankuk University of Foreign Studies</div> </div> </li> </ul> <h3>Experience</h3> <ul class="jl-timeline"> <li> <div class="jl-date">2026.01 - 2026.08</div> <div> <div class="jl-entry-title">Researcher</div> <div class="jl-entry-detail">KETI, Korea Electronics Technology Institute</div> <div class="jl-entry-detail">SoC Platform Research Center</div> </div> </li> <li> <div class="jl-date">2023.07 - 2023.09</div> <div> <div class="jl-entry-title">Research Student</div> <div class="jl-entry-detail">Intelligent Digital System Design Lab, Seoul National University of Science and Technology</div> </div> </li> </ul> </section> <section id="News" class="jl-section" aria-labelledby="jl-news-heading"> <div class="jl-heading-row"> <h2 id="jl-news-heading">Latest News</h2> <a class="jl-more" href="/news/">All news</a> </div> <ul class="jl-news"> <li> <time class="jl-date" datetime="2026-09-01">Sep 2026</time> <div> <p>Started my Ph.D. studies in Prof. Hyun Kim’s IDSL Lab at SEOULTECH. </p> </div> </li> <li> <time class="jl-date" datetime="2026-01-01">Jan 2026</time> <div> <p>Joined Korea Electronics Technology Institute (<a href="https://www.keti.re.kr/main/main.php" rel="external nofollow noopener" target="_blank">KETI</a>), SoC Platform Research Center, as a Researcher. </p> </div> </li> <li> <time class="jl-date" datetime="2025-08-21">Aug 2025</time> <div> <p>Completed my M.S. degree in Prof. Hyun Kim’s IDSL Lab at SEOULTECH. </p> </div> </li> <li> <time class="jl-date" datetime="2025-08-02">Aug 2025</time> <div> <p>Our <a href="https://ieeexplore.ieee.org/abstract/document/11310872" rel="external nofollow noopener" target="_blank">paper</a> PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs was accepted to ICCD 2025. </p> </div> </li> </ul> </section> <section id="Research" class="jl-section" aria-labelledby="jl-research-heading"> <h2 id="jl-research-heading">Research</h2> <p> I investigate the interplay between AI workloads, memory-system behavior, and architecture design. My work connects algorithm-level optimization with hardware design and system-level evaluation. </p> <div class="jl-research-grid"> <article class="jl-research-card"> <h3>Memory-Centric AI Architecture</h3> <p>Processing-in-memory, memory-system architecture, AI accelerators, and workload-driven design-space exploration.</p> </article> <article class="jl-research-card"> <h3>Hardware-Aware Model Optimization</h3> <p>Lossless compression, quantization, and hardware–software co-design for efficient LLM inference.</p> </article> <article class="jl-research-card"> <h3>Heterogeneous Inference &amp; Serving</h3> <p>Heterogeneous memory hierarchies, GPU–PIM systems, and resource-efficient inference for server and on-device AI workloads, including AI agents.</p> </article> </div> </section> <section id="Publications" class="jl-section" aria-labelledby="jl-publications-heading"> <div class="jl-heading-row"> <h2 id="jl-publications-heading">Publications</h2> <a class="jl-more" href="/publications/">All publications</a> </div> <p class="jl-section-note">Peer-reviewed research in computer architecture, memory systems, and efficient AI inference. * Equal contribution.</p> <div class="publications"> <h2 class="bibliography">2025</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#60A5FA"> <a href="https://www.iccd-conf.com/" rel="external nofollow noopener" target="_blank">ICCD</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/iccd.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="iccd.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="lee2025prime" class="col-sm-8"> <div class="title">PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs</div> <div class="author"> <em>Junghyeok Lee<sup>*</sup></em>, Jihoon Jang<sup>*</sup>, and Hyun Kim <i class="fa-solid fa-circle-info ml-1" data-toggle="popover" data-placement="top" data-html="true" data-content="* Equal contribution"> </i> </div> <div class="periodical"> <em>In 2025 IEEE 43rd International Conference on Computer Design (ICCD)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://ieeexplore.ieee.org/abstract/document/11310872/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">lee2025prime</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Lee, Junghyeok and Jang, Jihoon and Kim, Hyun}</span><span class="p">,</span>
   <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2025 IEEE 43rd International Conference on Computer Design (ICCD)}</span><span class="p">,</span>
   <span class="na">pages</span> <span class="p">=</span> <span class="s">{221--228}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
   <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#60A5FA"> <a href="https://iscas2025.org/" rel="external nofollow noopener" target="_blank">ISCAS</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/iscas.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="iscas.png" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="lee2025xnc" class="col-sm-8"> <div class="title">XNC: XOR and NOT-Based Lossless Compression for Optimizing Unquantized Embedding Layers in Large Language Models</div> <div class="author"> <em>Junghyeok Lee</em>, Jihoon Jang, and Hyun Kim </div> <div class="periodical"> <em>In 2025 IEEE International Symposium on Circuits and Systems (ISCAS)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://ieeexplore.ieee.org/abstract/document/11043916" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> <a href="https://github.com/IDSL-SeoulTech/XNC" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="/assets/pdf/ISCAS_XNC.pdf" class="btn btn-sm z-depth-0" role="button">Slides</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">lee2025xnc</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#60A5FA"> <a href="https://iscas2025.org/" rel="external nofollow noopener" target="_blank">ISCAS</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/iscas.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="iscas.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="lee2025xnc" class="col-sm-8"> <div class="title">XNC: XOR and NOT-Based Lossless Compression for Optimizing Unquantized Embedding Layers in Large Language Models</div> <div class="author"> <em>Junghyeok Lee</em>, Jihoon Jang, and Hyun Kim </div> <div class="periodical"> <em>In 2025 IEEE International Symposium on Circuits and Systems (ISCAS)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://ieeexplore.ieee.org/abstract/document/11043916" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> <a href="https://github.com/IDSL-SeoulTech/XNC" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="/assets/pdf/ISCAS_XNC.pdf" class="btn btn-sm z-depth-0" role="button">Slides</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">lee2025xnc</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{XNC: XOR and NOT-Based Lossless Compression for Optimizing Unquantized Embedding Layers in Large Language Models}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Lee, Junghyeok and Jang, Jihoon and Kim, Hyun}</span><span class="p">,</span>
   <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2025 IEEE International Symposium on Circuits and Systems (ISCAS)}</span><span class="p">,</span>
   <span class="na">pages</span> <span class="p">=</span> <span class="s">{1--5}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
   <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#C084FC"> <a href="https://www.sciencedirect.com/journal/simulation-modelling-practice-and-theory" rel="external nofollow noopener" target="_blank">SMPT</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/smpt.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="smpt.png" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="hwang2025survey" class="col-sm-8"> <div class="title">Survey of CPU and Memory Simulators in Computer Architecture: A Comprehensive Analysis Including Compiler Integration and Emerging Technology Applications</div> <div class="author"> Inseong Hwang<sup>*</sup>, <em>Junghyeok Lee<sup>*</sup></em>, Huibeom Kang, and <span class="more-authors" title="click to view 2 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '2 more authors' ? 'Gilhyeon Lee, Hyun Kim' : '2 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">2 more authors</span> <i class="fa-solid fa-circle-info ml-1" data-toggle="popover" data-placement="top" data-html="true" data-content="* Equal contribution"> </i> </div> <div class="periodical"> <em>Simulation Modelling Practice and Theory</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://www.sciencedirect.com/science/article/abs/pii/S1569190X24001461" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">hwang2025survey</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#C084FC"> <a href="https://www.sciencedirect.com/journal/simulation-modelling-practice-and-theory" rel="external nofollow noopener" target="_blank">SMPT</a> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/smpt.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="smpt.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="hwang2025survey" class="col-sm-8"> <div class="title">Survey of CPU and Memory Simulators in Computer Architecture: A Comprehensive Analysis Including Compiler Integration and Emerging Technology Applications</div> <div class="author"> Inseong Hwang<sup>*</sup>, <em>Junghyeok Lee<sup>*</sup></em>, Huibeom Kang, and <span class="more-authors" title="click to view 2 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '2 more authors' ? 'Gilhyeon Lee, Hyun Kim' : '2 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">2 more authors</span> <i class="fa-solid fa-circle-info ml-1" data-toggle="popover" data-placement="top" data-html="true" data-content="* Equal contribution"> </i> </div> <div class="periodical"> <em>Simulation Modelling Practice and Theory</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://www.sciencedirect.com/science/article/abs/pii/S1569190X24001461" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">hwang2025survey</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Survey of CPU and Memory Simulators in Computer Architecture: A Comprehensive Analysis Including Compiler Integration and Emerging Technology Applications}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Hwang, Inseong and Lee, Junghyeok and Kang, Huibeom and Lee, Gilhyeon and Kim, Hyun}</span><span class="p">,</span>
   <span class="na">journal</span> <span class="p">=</span> <span class="s">{Simulation Modelling Practice and Theory}</span><span class="p">,</span>
@@ -26,7 +488,7 @@
   <span class="na">pages</span> <span class="p">=</span> <span class="s">{103032}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
   <span class="na">publisher</span> <span class="p">=</span> <span class="s">{Elsevier}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> </div> <div class="social"> <div class="contact-icons"> <a href="/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf" title="Cv pdf"><i class="ai ai-cv"></i></a> <a href="mailto:ljhy20k@seoultech.ac.kr" title="Email"><i class="fa-solid fa-envelope"></i></a> <a href="https://github.com/jhy20k" title="Github username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i></a> <a href="https://scholar.google.com/citations?user=TQnskAwAAAAJ" title="Scholar userid" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar"></i></a> <a href="https://www.linkedin.com/in/junghyeok-lee-baa84b35a" title="Linkedin username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i></a> </div> <div class="contact-note">ljhy20k@seoultech.ac.kr </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Junghyeok Lee. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> </div> </section> <section id="Projects" class="jl-section" aria-labelledby="jl-projects-heading"> <h2 id="jl-projects-heading">Research Projects</h2> <ul class="jl-records"> <li> <div class="jl-date">2026.01 - 2026.09</div> <div> <div class="jl-entry-title">Simulation-Based High-Speed and High-Accuracy Datacenter Workload/System Analysis Platform Development</div> <div class="jl-entry-detail">Ministry of Science and ICT</div> </div> </li> <li> <div class="jl-date">2024.04 - 2026.12</div> <div> <div class="jl-entry-title">Development of Transformer Acceleration Solution Including Quantization and Scheduling Techniques for LLM</div> <div class="jl-entry-detail">Ministry of Trade, Industry and Energy</div> </div> </li> <li> <div class="jl-date">2022.04 - 2024.12</div> <div> <div class="jl-entry-title">Development of Circuits and Architecture for 2T DRAM-Based Low-Power and High-Performance PIM Cells</div> <div class="jl-entry-detail">National Research Foundation of Korea</div> </div> </li> </ul> </section> <section id="Awards" class="jl-section" aria-labelledby="jl-awards-heading"> <h2 id="jl-awards-heading">Awards &amp; Funding</h2> <h3>Awards</h3> <ul class="jl-records"> <li> <div class="jl-date">2024.01</div> <div> <div class="jl-entry-title">2023-2024 Student Design Competition Winner in Seoul Chapter</div> <div class="jl-entry-detail">IEEE Circuits and Systems Society</div> <div class="jl-entry-detail">Team: Gilhyeon Lee, Seokgyu Yoon, Youngchan Kim, Junghyeok Lee, and Jihoon Jang</div> </div> </li> </ul> <h3 style="margin-top: 1.2rem;">Scholarships &amp; Research Support</h3> <ul class="jl-records"> <li> <div class="jl-date">2020.04 - 2025.12</div> <div> <div class="jl-entry-title">Multidisciplinary Research Training and Development Enterprise for AI and Semiconductor Technology</div> <div class="jl-entry-detail">National Research Foundation of Korea</div> </div> </li> </ul> </section> </div> </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Junghyeok Lee. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -38,8 +500,8 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-about",
-    title: "about",
+    id: "nav-home",
+    title: "Home",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
@@ -65,7 +527,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/running/";
           },
-        },{id: "news-our-paper-prime-pim-aware-efficient-compression-for-memory-bound-embedding-layers-in-sllms-was-accepted-to-iccd-2026-sparkles",
+        },{id: "news-our-paper-prime-pim-aware-efficient-compression-for-memory-bound-embedding-layers-in-sllms-was-accepted-to-iccd-2025-sparkles",
           title: 'Our paper PriME: PIM-Aware Efficient Compression for Memory-Bound Embedding Layers in sLLMs was...',
           description: "",
           section: "News",},{id: "news-completed-my-m-s-degree-in-prof-hyun-kim-s-idsl-lab-at-seoultech-mortar-board",
