@@ -110,14 +110,17 @@ description: Curriculum Vitae of Junghyeok Lee.
     <p class="cv-name">Junghyeok Lee</p>
   </div>
 
-  <a
-    class="cv-download-icon"
-    href="{{ '/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf' | relative_url }}"
-    target="_blank"
-    aria-label="Download CV PDF"
-    title="Download CV PDF"
-  >
+<a
+class="cv-download-icon"
+href="{{ '/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf' | relative_url }}"
+target="\_blank"
+aria-label="Download CV PDF"
+title="Download CV PDF"
+
+>
+
     <i class="fas fa-file-pdf"></i>
+
   </a>
 </div>
 

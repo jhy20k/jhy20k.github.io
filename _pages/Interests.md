@@ -162,6 +162,7 @@ nav_order: 3
       <div class="event">2026 Seoul Marathon</div>
       <div class="meta">2026-03-15</div>
     </div>
+
   </div>
 </div>
 
@@ -187,6 +188,7 @@ nav_order: 3
       <div class="meta">2026-06-14</div>
 
     </div>
+
   </div>
 </div>
 
