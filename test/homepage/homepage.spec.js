@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+test.use({ baseURL: "https://jhy20k.github.io/" });
 const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications"];
 
 for (const theme of ["light", "dark"]) {
@@ -7,6 +8,7 @@ for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
     await page.addInitScript((setting) => localStorage.setItem("theme", setting), theme);
     const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(new URL(response.url()).host).toBe("jhy20k.github.io");
     expect(response.ok()).toBeTruthy();
 
     const home = page.locator(".jl-home");
@@ -361,4 +363,38 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: testInfo.outputPath("races.png"), fullPage: true });
+});
+
+test("Published profile uses document scrolling even with expanded research tree", async ({ page }, testInfo) => {
+  const faults = [];
+  page.on("pageerror", (e) => faults.push(e.message));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const sidebar = page.locator(".jl-sidebar");
+  const tree = page.locator(".interest-tree");
+  await expect(tree.locator(".paper-count")).toHaveText(["1", "2", "1", "2"]);
+  await expect(sidebar).toHaveCSS("overflow-y", "visible");
+  await expect(sidebar).toHaveCSS("max-height", "none");
+  await expect(sidebar.locator(".jl-portrait")).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("profile.png"), animations: "disabled" });
+  for (const summary of await tree.locator("summary").all()) {
+    if (testInfo.project.name === "mobile") await summary.tap();
+    else await summary.click();
+  }
+  await page.locator("#Research > summary").click();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(sidebar).toHaveCSS("overflow-y", "visible");
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(2);
+  if (testInfo.project.name !== "mobile") {
+    await sidebar.locator(".jl-portrait").hover();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.mouse.wheel(0, 450);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    expect(await sidebar.evaluate((el) => el.scrollTop)).toBe(0);
+  }
+  await sidebar.locator(".cv").scrollIntoViewIfNeeded();
+  await expect(sidebar.locator(".cv")).toBeInViewport();
+  expect(faults).toEqual([]);
+  await page.goto("/running/");
+  await expect(page.locator(".race > small")).toHaveCount(0);
+  await expect(page.locator(".course[data-ready]")).toHaveCount(2);
 });
