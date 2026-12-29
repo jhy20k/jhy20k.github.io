@@ -17,34 +17,44 @@ for (const theme of ["light", "dark"]) {
     await expect(home.getByRole("heading", { name: "Education", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Experience", exact: true })).toBeVisible();
     await expect(home.locator(".fold[open]")).toHaveCount(1);
-    const plate = home.locator(".plate");
-    await plate.click();
-    await expect(plate).toHaveAttribute("aria-pressed", "true");
-    await plate.click();
+    await expect(home.locator(".jl-portrait")).toHaveCSS("opacity", "1");
+    await expect(home.locator(".contact p")).toHaveText("Contact");
+    await expect(home.locator(".interests")).toHaveText("Research Interests");
+    await expect(home.locator(".tags")).toBeVisible();
+    await expect(home.locator(".tags")).toContainText("LLM Compression");
+    await expect(home.locator(".tags")).toContainText("AI Agent");
+    await expect(home.locator(".contact a[href='https://x.com/j_h__lee']")).toHaveText("X");
     const stops = home.locator(".stop");
-    await expect(stops).toHaveCount(7);
-    await expect(home).not.toContainText("IEEE CASS");
-    const overlap = await home.locator(".stop span").evaluateAll((nodes) => {
-      const boxes = nodes.map((n) => n.getBoundingClientRect());
-      return boxes.some((a, i) => boxes.slice(i + 1).some((b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
-    });
-    expect(overlap).toBeFalsy();
-    const x = await stops.evaluateAll((ns) => ns.map((n) => parseFloat(n.style.left)));
-    expect(x[1]).toBeCloseTo((100 * 83) / 126, 2);
-    await home.locator(".range button").last().click();
-    await expect(home.locator(".stop:not([hidden])")).toHaveCount(6);
-    const dot = home.locator(".stop[data-n='3'] i");
+    await expect(stops).toHaveCount(5);
+    await expect(stops.first()).toContainText("IDSL");
+    await expect(stops.last()).toContainText("Ph.D.");
+    for (const selector of [".stop time", ".stop b"]) {
+      const boxes = await home.locator(selector).evaluateAll((ns) =>
+        ns.map((n) => {
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          const r = range.getBoundingClientRect();
+          return [r.left, r.right];
+        })
+      );
+      for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThan(boxes[i - 1][1]);
+    }
+    const dot = home.locator(".stop[data-n='1'] i");
     if (testInfo.project.name === "desktop") {
       await dot.hover();
       await expect(home.locator("#eventTip")).toBeVisible();
-      await page.screenshot({ path: testInfo.outputPath("timeline.png") });
     }
-    await dot.click();
+    if (testInfo.project.name === "mobile") await dot.tap();
+    else await dot.click();
     await expect(home.locator("#eventTip")).toBeVisible();
     await expect(home.locator("#eventTip")).toContainText("Sep 2023");
+    await page.screenshot({ path: testInfo.outputPath("timeline.png") });
     await page.keyboard.press("Escape");
     await expect(home.locator("#eventTip")).toBeHidden();
-    await home.locator(".range button").first().click();
+    await home.locator("#Education summary").click();
+    await expect(home.locator("#Education")).toHaveAttribute("open", "");
+    await home.locator("#Education summary").press("Enter");
+    await expect(home.locator("#Education")).not.toHaveAttribute("open", "");
     await home.locator("#expand").click();
     await expect(home.locator(".fold[open]")).toHaveCount(4);
     await expect(home.locator(".jl-timeline li").first()).toBeVisible();
@@ -56,7 +66,7 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator(".jl-action")).toHaveCount(1);
     await expect(home.locator(".jl-action")).toHaveAttribute("href", "/cv/");
     await expect(home.locator("#News li")).toHaveCount(4);
-    await expect(page.locator("#navbar a[href='/news/']")).toHaveCount(1);
+    await expect(page.locator("#navbar a[href='/news/']")).toHaveCount(0);
     await expect(home.locator("#Awards")).toHaveCount(0);
     await expect(home).not.toContainText("Student Design Competition");
     for (const name of ["Talks & Lectures", "Media & Impact", "Blog", "Scholarships & Research Support", "Research Projects"]) {
@@ -71,7 +81,15 @@ for (const theme of ["light", "dark"]) {
     await home.locator("#expand").click();
     await home.locator("#News summary").click();
     await page.mouse.move(0, 0);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(async () => {
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect.getComputedTiming().endTime < 1000)
+          .map((a) => a.finished.catch(() => {}))
+      );
+      window.scrollTo(0, 0);
+    });
     await page.screenshot({ path: testInfo.outputPath("homepage.png"), fullPage: true, animations: "disabled" });
 
     const layout = await home.evaluate((node) => {
@@ -133,7 +151,9 @@ for (const theme of ["light", "dark"]) {
     await expect(catalog.locator("#lee2025xnc")).toBeVisible();
     await catalog.getByRole("button", { name: "Architecture & Simulation" }).click();
     await expect(catalog.getByRole("status")).toHaveText("0 of 3 publications");
-    await page.goto("/news/", { waitUntil: "domcontentloaded" });
+
+    await page.goto("/news/", { waitUntil: "commit" });
+    await expect(page).toHaveURL(/\/#News$/);
     await expect(page.locator(".jl-news li")).toHaveCount(4);
     await expect(page.locator(".jl-news")).toContainText("ICCD 2025");
   });
@@ -143,12 +163,14 @@ test("dedicated publications, CV, news and running pages remain available", asyn
   for (const [url, selector] of [
     ["/publications/", ".publications"],
     ["/cv/", ".cv-pdf-container"],
-    ["/news/", "body"],
+
     ["/running/", ".interests-page"],
   ]) {
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
     expect(response.ok(), url).toBeTruthy();
     await expect(page.locator(selector).first()).toBeVisible();
+    await expect(page.locator("#navbar a[href='/news/']")).toHaveCount(0);
+    if (url === "/cv/") await expect(page.locator("#cv-pdf-pages canvas").first()).toBeVisible({ timeout: 20000 });
     await page.screenshot({ path: testInfo.outputPath(url.split("/")[1] + ".png") });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(3);
   }

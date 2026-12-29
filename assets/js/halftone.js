@@ -18,246 +18,239 @@
   window.addEventListener("hashchange", jump);
   jump();
   expand.hidden = false;
-  const plate = document.querySelector(".plate"),
-    photo = plate.querySelector("img"),
-    label = plate.querySelector("span");
-  const disk = plate.querySelector("canvas"),
-    strip = document.querySelector("#strip");
-  function printPlate() {
-    const ctx = disk.getContext("2d"),
-      c = strip.getContext("2d");
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-    ctx.clearRect(0, 0, 960, 1120);
-    c.clearRect(0, 0, 480, 72);
-    ctx.fillStyle = c.fillStyle = ink;
-    function dot(g, x, y, r) {
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fill();
-    }
-    const map = document.createElement("canvas");
-    map.width = map.height = 150;
-    const mc = map.getContext("2d", { willReadFrequently: true });
-    const w = photo.naturalWidth,
-      h = photo.naturalHeight,
-      side = Math.min(w, h);
-    if (side) mc.drawImage(photo, (w - side) / 2, (h - side) * 0.72, side, side, 0, 0, 150, 150);
-    const bytes = mc.getImageData(0, 0, 150, 150).data;
-    for (let j = -44; j <= 44; j++)
-      for (let i = -44; i <= 44; i++) {
-        const x = (i + j) * 8.3,
-          y = (i - j) * 8.3,
-          u = x / 456,
-          v = y / 456;
-        if (u * u + v * v > 1) continue;
-        const k = 4 * (Math.floor((v + 1) * 74.9) * 150 + Math.floor((u + 1) * 74.9));
-        const shade = 1 - (bytes[k] * 0.28 + bytes[k + 1] * 0.58 + bytes[k + 2] * 0.14) / 255;
-        const density = Math.min(1, Math.max(0.122 + 0.055 * u, (shade - 0.22) * 1.22 + 0.095 * u + 0.04 * v));
-        dot(ctx, 480 + x, 486 + y, 7.25 * Math.pow(density, 0.8));
+  journeyInit();
+  function journeyInit() {
+    function draw(selected, waveOnly = false) {
+      const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink");
+      function field(id, step, fn) {
+        const el = document.querySelector(id),
+          w = el.clientWidth,
+          h = el.clientHeight;
+        if (!w || !h) return;
+        if (el.width !== w * 2 || el.height !== h * 2) {
+          el.width = w * 2;
+          el.height = h * 2;
+        }
+        const ctx = el.getContext("2d");
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = ink;
+        for (let j = 0; j < h / step; j++)
+          for (let i = 0; i < w / step; i++) {
+            let x = (i + (j % 2) * 0.5) * step,
+              y = j * step;
+            let r = fn(x / w, y / h) * step;
+            if (r > 0.22) {
+              ctx.beginPath();
+              ctx.arc(x, y, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
       }
-    for (let j = -5; j <= 5; j++)
-      for (let i = -32; i <= 32; i++) {
-        const v = 1 - ((i + j * 0.5) / 32) ** 2 - (j / 5.2) ** 2;
-        if (v > 0) dot(ctx, 480 + (i + j * 0.5) * 15, 1024 + j * 10, 6.4 * v * v + 0.5);
-      }
-    for (let j = 0; j < 7; j++) for (let i = 0; i < 45; i++) dot(c, 6 + i * 10.5 + (j % 2) * 5, 5 + j * 10, 1 + 5.4 * (i / 44) ** 1.5);
-  }
-  photo.onload = printPlate;
-  printPlate();
-  new MutationObserver(printPlate).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
-  plate.onclick = () => {
-    const original = plate.getAttribute("aria-pressed") !== "true";
-    plate.setAttribute("aria-pressed", original);
-    plate.setAttribute("aria-label", original ? "Show halftone portrait" : "Show original profile photo");
-    label.textContent = original ? "Halftone" : "View photo";
-  };
-
-  const milestones = [
-    ["Mar 2016", "HUFS", "Started undergraduate studies", "Electronic Physics at Hankuk University of Foreign Studies."],
-    ["Feb 2023", "B.S.", "B.S. in Electronic Physics", "Graduated from Hankuk University of Foreign Studies."],
-    ["Jul 2023", "IDSL", "Research Student", "Joined the Intelligent Digital System Design Lab at SEOULTECH. July–September 2023."],
-    ["Sep 2023", "M.S.", "Started graduate studies", "Electrical and Information Engineering at SEOULTECH, advised by Prof. Hyun Kim."],
-    [
-      "Aug 2025",
-      "ICCD",
-      "M.S. graduation & PriME acceptance",
-      "Completed my M.S. at SEOULTECH. Our paper on PIM-aware embedding compression was accepted to ICCD 2025.",
-    ],
-    [
-      "Jan 2026",
-      "KETI",
-      "Researcher",
-      "Worked at the SoC Platform Research Center, Korea Electronics Technology Institute, from January to August 2026.",
-    ],
-    [
-      "Sep 2026",
-      "Ph.D.",
-      "Started doctoral studies",
-      "Joined the Ph.D. program in Electrical and Information Engineering at SEOULTECH in Prof. Hyun Kim’s IDSL Lab.",
-    ],
-  ];
-  const journey = document.querySelector(".journey"),
-    track = journey.querySelector(".track"),
-    tip = document.getElementById("eventTip");
-  let active = null,
-    pinned = null,
-    timer;
-  function hideEvent() {
-    clearTimeout(timer);
-    if (active) {
-      active.classList.remove("active");
-      active.removeAttribute("aria-describedby");
+      const x = pointerX ?? (selected ? (selected.offsetLeft + selected.offsetWidth / 2) / track.clientWidth : -1);
+      if (!waveOnly) field("#strip", 5, (u, v) => 0.54 * u ** 1.4 * (0.88 + 0.12 * Math.cos(v * 6)));
+      field("#waves", 5, (u, v) => {
+        let z = (v - 0.5) * 2,
+          a = 0.18 + 0.61 * Math.pow(Math.sin(8 * u + 0.35), 2);
+        return (0.21 + u * 0.19) * Math.exp(-((z / a) ** 2) * 1.75) + 0.33 * Math.exp(-(((u - x) * 14) ** 2 + z * z * 1.6));
+      });
     }
-    tip.hidden = true;
-    active = null;
-  }
-  function positionTip() {
-    if (!active) return;
-    const a = active.querySelector("i").getBoundingClientRect(),
-      box = journey.getBoundingClientRect(),
-      x = a.left + a.width / 2 - box.left;
-    if (x < 0 || x > box.width) {
+    const milestones = [
+      ["Jul 2023", "IDSL", "Research Student", "Joined the Intelligent Digital System Design Lab at SEOULTECH. July–September 2023."],
+      ["Sep 2023", "M.S.", "Started graduate studies", "Electrical and Information Engineering at SEOULTECH, advised by Prof. Hyun Kim."],
+      [
+        "Aug 2025",
+        "M.S. · ICCD",
+        "M.S. graduation & PriME acceptance",
+        "Completed my M.S. at SEOULTECH. Our paper on PIM-aware embedding compression was accepted to ICCD 2025.",
+      ],
+      [
+        "Jan 2026",
+        "KETI",
+        "Researcher",
+        "Worked at the SoC Platform Research Center, Korea Electronics Technology Institute, from January to August 2026.",
+      ],
+      [
+        "Sep 2026",
+        "Ph.D.",
+        "Ph.D. student · Present",
+        "Joined the Ph.D. program in Electrical and Information Engineering at SEOULTECH in Prof. Hyun Kim’s IDSL Lab.",
+      ],
+    ];
+    const journey = document.querySelector(".journey"),
+      track = journey.querySelector(".track"),
+      tip = document.getElementById("eventTip");
+    journey.hidden = false;
+    let active = null,
+      pinned = null,
+      timer;
+    function hideEvent() {
+      clearTimeout(timer);
+      if (active) {
+        active.classList.remove("active");
+        active.removeAttribute("aria-describedby");
+      }
+      tip.hidden = true;
+      active = null;
+      draw();
+    }
+    function positionTip() {
+      if (!active) return;
+      const a = active.getBoundingClientRect(),
+        box = journey.getBoundingClientRect(),
+        x = a.left + a.width / 2 - box.left;
+      if (x < 0 || x > box.width) {
+        hideEvent();
+        pinned = null;
+        return;
+      }
+      tip.classList.toggle("below", box.top < tip.offsetHeight + 75 && innerHeight - box.bottom > box.top);
+      const left = Math.max(0, Math.min(x - tip.offsetWidth / 2, box.width - tip.offsetWidth));
+      tip.style.left = left + "px";
+      tip.style.setProperty("--pin", x - left + "px");
+    }
+    function displayEvent(btn) {
       hideEvent();
-      pinned = null;
-      return;
+      active = btn;
+      const [date, label, title, detail] = milestones[+btn.dataset.n];
+      tip.children[0].textContent = date;
+      tip.children[1].textContent = title;
+      tip.children[2].textContent = detail;
+      btn.classList.add("active");
+      btn.setAttribute("aria-describedby", tip.id);
+      tip.hidden = false;
+      positionTip();
+      draw(btn);
     }
-    tip.classList.toggle("below", box.top < tip.offsetHeight + 74 && innerHeight - box.bottom > box.top);
-    const left = Math.max(0, Math.min(x - tip.offsetWidth / 2, box.width - tip.offsetWidth));
-    tip.style.left = left + "px";
-    tip.style.setProperty("--pin", x - left + "px");
-  }
-  function displayEvent(btn) {
-    hideEvent();
-    active = btn;
-    const [date, label, title, detail] = milestones[+btn.dataset.n];
-    tip.children[0].textContent = date;
-    tip.children[1].textContent = title;
-    tip.children[2].textContent = detail;
-    btn.classList.add("active");
-    btn.setAttribute("aria-describedby", tip.id);
-    tip.hidden = false;
-    positionTip();
-  }
-  function release() {
-    clearTimeout(timer);
-    timer = setTimeout(() => (pinned ? displayEvent(pinned) : hideEvent()), 140);
-  }
-  const scale = track.querySelector(".scale"),
-    ranges = journey.querySelectorAll(".range button"),
-    band = scale.querySelector("canvas");
-  const months = milestones.map(([date]) => {
-    const [m, y] = date.split(" ");
-    return Number(y) * 12 + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").indexOf(m);
-  });
-  let first = 0;
-  journey.hidden = false;
-  function render() {
-    hideEvent();
-    pinned = null;
-    scale.classList.toggle("recent", first > 0);
-    const from = months[first],
-      span = months.at(-1) - from;
-    const width = scale.clientWidth;
-    const context = band.getContext("2d");
-    band.width = width * 2;
-    band.height = 92;
-    context.scale(2, 2);
-    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-    for (let x = 0; x < width; x += 5)
-      for (let y = -4; y <= 4; y++) {
-        const amplitude = (0.14 + (0.86 * x) / width) * (1 - Math.abs(y) / 5);
-        context.beginPath();
-        context.arc(x + (y % 2) * 2.5, 23 + y * 5, 0.25 + amplitude * 2, 0, Math.PI * 2);
-        context.fill();
-      }
-    scale.querySelectorAll("button").forEach((b, i) => {
-      // Stagger labels only. The markers stay on the continuous month scale.
-      const offset = first ? 0 : [0, -24, 0, 24, -12, 0, 0][i];
-      b.style.setProperty("--shift", offset + "px");
-      b.hidden = i < first;
-      b.style.left = ((months[i] - from) * 100) / span + "%";
-      b.classList.toggle("start", i === first);
-      b.classList.toggle("end", i === months.length - 1);
-      b.classList.toggle("upper", i === 2 || i === 5);
+    function release() {
+      clearTimeout(timer);
+      timer = setTimeout(() => (pinned ? displayEvent(pinned) : hideEvent()), 140);
+    }
+    milestones.forEach(([date, label, title], n) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stop";
+      btn.dataset.n = n;
+      btn.innerHTML = "<b>" + label + '</b><i aria-hidden="true"></i><time>' + date + "</time>";
+      btn.setAttribute("aria-label", date + ", " + label + ", " + title);
+      btn.onpointerenter = (e) => {
+        if (e.pointerType !== "touch") displayEvent(btn);
+      };
+      btn.onpointerleave = (e) => {
+        if (e.pointerType !== "touch") release();
+      };
+      btn.onfocus = () => {
+        if (btn.matches(":focus-visible")) displayEvent(btn);
+      };
+      btn.onblur = () => {
+        if (pinned === btn) pinned = null;
+        if (active === btn) release();
+      };
+      btn.onclick = () => {
+        if (pinned === btn) {
+          pinned = null;
+          hideEvent();
+        } else {
+          pinned = btn;
+          displayEvent(btn);
+        }
+      };
+      btn.onkeydown = (e) => {
+        const j = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: milestones.length - 1 }[e.key];
+        if (j !== undefined) {
+          e.preventDefault();
+          track.children[j]?.focus();
+        }
+      };
+      if (n === 4) btn.append(Object.assign(document.createElement("em"), { textContent: "Now" }));
+      track.append(btn);
     });
-    scale.querySelectorAll(".tick").forEach((t) => t.remove());
-    for (let m = from + 12; m < months.at(-1); m += 12) {
-      if (first || m >= months[1] - 18 || (m - from) % 24) continue;
-      const tick = document.createElement("span");
-      tick.className = "tick";
-      tick.style.left = ((m - from) * 100) / span + "%";
-      tick.textContent = Math.floor(m / 12);
-      scale.append(tick);
-    }
-    track.scrollLeft = first ? 0 : track.scrollWidth;
-    journey.classList.toggle("scrollable", track.scrollWidth > track.clientWidth + 1);
-    ranges.forEach((b, i) => b.setAttribute("aria-pressed", String(i === Number(first > 0))));
-  }
-  ranges.forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        first = i;
-
-        render();
-      })
-  );
-  new ResizeObserver(render).observe(scale);
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
-  milestones.forEach(([date, label, title], n) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "stop";
-    btn.dataset.n = n;
-    btn.innerHTML = '<i aria-hidden="true"></i><span>' + label + "<time>" + date + "</time></span>";
-    btn.setAttribute("aria-label", date + ", " + label + ", " + title);
-    btn.onpointerenter = (e) => {
-      if (e.pointerType !== "touch") displayEvent(btn);
-    };
-    btn.onpointerleave = (e) => {
-      if (e.pointerType !== "touch") release();
-    };
-    btn.onfocus = () => {
-      if (btn.matches(":focus-visible")) displayEvent(btn);
-    };
-    btn.onblur = () => {
-      if (pinned === btn) pinned = null;
-      if (active === btn) release();
-    };
-    btn.onclick = () => {
-      if (pinned === btn) {
+    tip.onpointerenter = () => clearTimeout(timer);
+    tip.onpointerleave = release;
+    document.addEventListener("pointerdown", (e) => {
+      if (!journey.contains(e.target)) {
         pinned = null;
         hideEvent();
-      } else {
-        pinned = btn;
-        displayEvent(btn);
       }
-    };
-    btn.onkeydown = (e) => {
-      const j = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: first, End: milestones.length - 1 }[e.key];
-      if (j !== undefined) {
-        e.preventDefault();
-        scale.querySelectorAll("button:not([hidden])")[j - first]?.focus();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        pinned = null;
+        hideEvent();
       }
-    };
-    scale.append(btn);
-  });
-  tip.onpointerenter = () => clearTimeout(timer);
-  tip.onpointerleave = release;
-  document.addEventListener("pointerdown", (e) => {
-    if (!journey.contains(e.target)) {
-      pinned = null;
-      hideEvent();
+    });
+    track.onscroll = positionTip;
+    window.addEventListener("resize", positionTip);
+    window.addEventListener("scroll", positionTip, { passive: true });
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let pointerX = null,
+      frame = 0;
+    function follow(event) {
+      if (reduced.matches || event.pointerType === "touch") return;
+      const rect = track.getBoundingClientRect();
+      pointerX = (event.clientX - rect.left) / rect.width;
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          draw(active, true);
+        });
     }
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      pinned = null;
-      hideEvent();
-    }
-  });
-  track.onscroll = positionTip;
-  window.addEventListener("resize", positionTip);
-  window.addEventListener("scroll", positionTip, { passive: true });
-
-  render();
+    track.addEventListener("pointermove", follow);
+    track.addEventListener("pointerleave", () => {
+      pointerX = null;
+      draw(pinned, true);
+    });
+    rows.forEach((row) => {
+      const title = row.querySelector("summary"),
+        body = row.querySelector(".fold-body");
+      let origin = 50;
+      function locate(e) {
+        const r = title.getBoundingClientRect();
+        origin = e.type === "click" && !e.detail ? 50 : (100 * (e.clientX - r.left)) / r.width;
+        title.style.setProperty("--px", origin + "%");
+        title.style.setProperty("--py", e.type === "click" && !e.detail ? "50%" : e.clientY - r.top + "px");
+      }
+      title.addEventListener("pointermove", locate);
+      title.addEventListener("pointerleave", () => {
+        title.style.removeProperty("--px");
+        title.style.removeProperty("--py");
+      });
+      title.addEventListener("click", (e) => {
+        locate(e);
+        if (reduced.matches) return;
+        const pulse = document.createElement("span");
+        pulse.className = "pulse";
+        pulse.setAttribute("aria-hidden", "true");
+        pulse.style.left = "calc(" + origin + "% - 160px)";
+        pulse.style.top = "calc(" + title.style.getPropertyValue("--py") + " - 160px)";
+        title.append(pulse);
+        const wave = pulse.animate(
+          [
+            { transform: "scale(.1)", opacity: 0.75 },
+            { transform: "scale(1.85)", opacity: 0 },
+          ],
+          { duration: 520, easing: "ease-out" }
+        );
+        wave.onfinish = () => pulse.remove();
+      });
+      row.addEventListener("toggle", () => {
+        body.getAnimations().forEach((a) => a.cancel());
+        if (row.open && !reduced.matches) {
+          const start = "circle(0% at " + origin + "% 0%)",
+            end = "circle(150% at " + origin + "% 0%)";
+          body.animate(
+            [
+              { clipPath: start, opacity: 0.3 },
+              { clipPath: end, opacity: 1 },
+            ],
+            { duration: 440, easing: "cubic-bezier(.21,.68,.27,1)" }
+          );
+        }
+        origin = 50;
+      });
+    });
+    new ResizeObserver(() => draw(active)).observe(track);
+    new MutationObserver(() => draw(active)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    draw();
+  }
 })();

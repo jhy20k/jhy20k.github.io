@@ -1,14 +1,17 @@
 ---
-layout: page
-title: News
+layout: null
 permalink: /news/
-nav: true
-nav_order: 0
+nav: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-
-<div class="jl-site jl-news-page">
-  <h1>News</h1>
-  {% include_relative _parts/news.liquid %}
-</div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Latest News · Junghyeok Lee</title>
+    <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}#News">
+  </head>
+  <body>
+    <a href="{{ '/' | relative_url }}#News">Latest News</a>
+  </body>
+</html>
