@@ -6,7 +6,7 @@ nav: false
 description: featured and bundled plugin ecosystem catalog for al-folio v1.x
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css' | relative_url }}">
 
 `al-folio` `v1.x` is a starter with plugin-owned runtime features.
 This page lists plugins recognized in the ecosystem catalog (`_data/featured_plugins.yml`).

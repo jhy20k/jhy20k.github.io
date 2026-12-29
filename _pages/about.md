@@ -6,7 +6,7 @@ nav: false
 description: Junghyeok Lee — Ph.D. student researching memory-centric AI systems, computer architecture, and hardware–software co-design.
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/academic-v4.css' | relative_url }}">
 
 {% assign cv = site.data.cv.cv %}
 {% assign cv_sections = cv.sections %}
@@ -83,4 +83,4 @@ description: Junghyeok Lee — Ph.D. student researching memory-centric AI syste
   </div>
 </div>
 
-<script defer src="/assets/js/halftone.js"></script>
+<script defer src="/assets/js/halftone-v4.js"></script>
