@@ -16,12 +16,32 @@ for (const theme of ["light", "dark"]) {
     await expect(home.getByRole("heading", { name: "Junghyeok Lee", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Education", exact: true })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Experience", exact: true })).toBeVisible();
+    await expect(home.locator(".fold[open]")).toHaveCount(1);
+    const plate = home.locator(".plate");
+    await plate.click();
+    await expect(plate).toHaveAttribute("aria-pressed", "true");
+    await plate.click();
+    const stops = home.locator(".stop");
+    await expect(stops).toHaveCount(8);
+    const x = await stops.evaluateAll((ns) => ns.map((n) => parseFloat(n.style.left)));
+    expect(x[1]).toBeCloseTo((100 * 83) / 126, 2);
+    await home.locator(".range button").last().click();
+    await expect(home.locator(".stop:not([hidden])")).toHaveCount(7);
+    const dot = home.locator(".stop[data-n='3'] i");
+    if (testInfo.project.name === "desktop") {
+      await dot.hover();
+      await expect(home.locator("#eventTip")).toBeVisible();
+      await page.screenshot({ path: testInfo.outputPath("timeline.png") });
+    }
+    await dot.click();
+    await expect(home.locator("#eventTip")).toBeVisible();
+    await expect(home.locator("#eventTip")).toContainText("Sep 2023");
+    await page.keyboard.press("Escape");
+    await expect(home.locator("#eventTip")).toBeHidden();
+    await home.locator(".range button").first().click();
+    await home.locator("#expand").click();
+    await expect(home.locator(".fold[open]")).toHaveCount(5);
     await expect(home.locator(".jl-timeline li").first()).toBeVisible();
-    const directions = home.locator(".jl-research-statement");
-    await expect(directions).not.toHaveAttribute("open", "");
-    await directions.locator("summary").click();
-    await expect(home.locator(".jl-research-card").first()).toBeVisible();
-    await directions.locator("summary").click();
     await expect(home.locator("#News")).toContainText("ICCD 2025");
     await expect(home.locator("#Publications")).toContainText("PriME");
     await expect(home.locator("#Publications")).toContainText("XNC");
@@ -41,6 +61,9 @@ for (const theme of ["light", "dark"]) {
     }
     await expect.poll(() => home.locator(".jl-portrait").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
 
+    await home.locator("#expand").click();
+    await home.locator("#News summary").click();
+    await page.mouse.move(0, 0);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: testInfo.outputPath("homepage.png"), fullPage: true, animations: "disabled" });
 
@@ -70,8 +93,8 @@ for (const theme of ["light", "dark"]) {
     }
 
     await expect
-      .poll(() => home.evaluate((el) => getComputedStyle(el).getPropertyValue("--jl-accent").trim()))
-      .toBe(theme === "dark" ? "#8fc9e6" : "#245b79");
+      .poll(() => home.evaluate((el) => getComputedStyle(el).getPropertyValue("--ink").trim()))
+      .toBe(theme === "dark" ? "#aec47e" : "#596e32");
 
     const localLinks = await home.locator("a[href]").evaluateAll((anchors) => [
       ...new Set(
@@ -89,7 +112,7 @@ for (const theme of ["light", "dark"]) {
     }
 
     await page.goto("/#Publications", { waitUntil: "domcontentloaded" });
-    await expect(home.locator("#Publications h2").first()).toBeInViewport();
+    await expect(home.locator("#Research h2").first()).toBeInViewport();
     const publications = home.locator("#Publications");
     await checkPapers(publications);
     await page.goto("/publications/", { waitUntil: "domcontentloaded" });
@@ -109,7 +132,7 @@ for (const theme of ["light", "dark"]) {
   });
 }
 
-test("dedicated publications, CV, news and running pages remain available", async ({ page, request }) => {
+test("dedicated publications, CV, news and running pages remain available", async ({ page, request }, testInfo) => {
   for (const [url, selector] of [
     ["/publications/", ".publications"],
     ["/cv/", ".cv-pdf-container"],
@@ -119,6 +142,8 @@ test("dedicated publications, CV, news and running pages remain available", asyn
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
     expect(response.ok(), url).toBeTruthy();
     await expect(page.locator(selector).first()).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath(url.split("/")[1] + ".png") });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(3);
   }
   await expect(page.locator(".interests-page")).toContainText("Running Records");
   await expect.poll(() => page.locator(".interests-hero img").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
