@@ -1827,3 +1827,15 @@ summary .pulse {
   position: static;
   transform: none;
 }
+.course button {
+  -webkit-tap-highlight-color: transparent;
+}
+.race-detail {
+  padding-top: 0.5rem;
+}
+.course:not(.ridge) button:nth-of-type(odd) {
+  transform: translate(-50%, calc(-100% - 21px));
+}
+.course:not(.ridge) button:nth-of-type(even) {
+  transform: translate(-50%, 21px);
+}

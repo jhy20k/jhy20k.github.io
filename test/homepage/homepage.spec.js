@@ -175,7 +175,19 @@ test("dedicated publications, CV, news and running pages remain available", asyn
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(3);
   }
   await expect(page.locator(".interests-page")).toContainText("Running Records");
-  await expect.poll(() => page.locator(".interests-hero img").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+  await expect(page.locator(".course[data-ready] canvas")).toHaveCount(2);
+  await expect
+    .poll(() =>
+      page.locator(".course canvas").evaluateAll((items) =>
+        items.every((c) =>
+          c
+            .getContext("2d")
+            .getImageData(0, 0, c.width, c.height)
+            .data.some((v) => v > 0)
+        )
+      )
+    )
+    .toBeTruthy();
   const pdf = await request.head("/assets/pdf/CV_Junghyeok_Lee_2026_10.pdf");
   expect(pdf.ok()).toBeTruthy();
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
@@ -236,7 +248,7 @@ test("Research tree links all three papers across topics", async ({ page }, test
   }
   await expect(tree.locator("li a")).toHaveCount(5);
   await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(2);
-  await tree.screenshot({ path: testInfo.outputPath("interests.png") });
+  await tree.screenshot({ animations: "disabled", path: testInfo.outputPath("interests.png") });
   const links = tree.locator("li a");
   for (const index of [0, 1, 2, 4, 3]) {
     const link = links.nth(index);
