@@ -1,5 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
+test.use({baseURL: "https://jhy20k.github.io/"});
+
 const sections = ["Introduction", "Education", "Experience", "News", "Research", "Publications"];
 
 for (const theme of ["light", "dark"]) {
@@ -7,6 +9,7 @@ for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
     await page.addInitScript((setting) => localStorage.setItem("theme", setting), theme);
     const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(new URL(response.url()).host).toBe("jhy20k.github.io");
     expect(response.ok()).toBeTruthy();
 
     const home = page.locator(".jl-home");
@@ -215,7 +218,7 @@ async function checkPapers(publications) {
     expect(await panel.textContent()).not.toMatch(/[\r\n]/);
     if (i === 0) {
       const path = test.info().outputPath(catalog ? "abstract.png" : "home-abstract.png");
-      await publications.page().screenshot({ path, fullPage: true });
+      await publications.page().screenshot({ path, fullPage: true, animations: "disabled" });
     }
     await button.press("Enter");
     await expect(panel).toBeHidden();
@@ -384,4 +387,30 @@ test("Road and trail race markers", async ({ page }, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: testInfo.outputPath("races.png"), fullPage: true });
+});
+
+test("Published research tree links to a paper with its original abstract", async ({ page }, testInfo) => {
+  const faults = [];
+  page.on("pageerror", (error) => faults.push(error.message));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const branch = page.locator('.interest-tree [data-branch="compression"]');
+  await branch.locator("summary").click();
+  const link = branch.locator('a[href="#lee2025xnc"]');
+  await expect(link.locator("small")).toHaveText("2025 ISCAS");
+  if (testInfo.project.name === "mobile") await link.tap();
+  else await link.click();
+  const paper = page.locator(".paper-selected #lee2025xnc");
+  await expect(paper).toBeInViewport();
+  const button = paper.locator(".jl-abs-toggle");
+  const panel = paper.locator(".jl-abs-panel");
+  await expect(panel).toBeHidden();
+  await button.click();
+  await expect(panel).toBeVisible();
+  const original = await panel.locator("p").textContent();
+  await page.screenshot({ path: testInfo.outputPath("abstract-from-tree.png"), animations: "disabled" });
+  await page.goto("/publications/");
+  await page.locator("#lee2025xnc .jl-abs-toggle").click();
+  await expect(page.locator("#lee2025xnc .jl-abs-panel p")).toHaveText(original);
+  await expect(page.locator(".copy-cite")).toHaveCount(0);
+  expect(faults).toEqual([]);
 });
