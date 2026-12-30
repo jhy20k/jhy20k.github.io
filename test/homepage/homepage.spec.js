@@ -140,11 +140,13 @@ for (const theme of ["light", "dark"]) {
     await expect(home.locator("#Research h2").first()).toBeInViewport();
     const publications = home.locator("#Publications");
     await checkPapers(publications);
+    const originalAbstracts = await publications.locator(".jl-abs-panel p").allTextContents();
     await page.goto("/publications/", { waitUntil: "domcontentloaded" });
     const catalog = page.locator("#Publications");
     await expect(catalog.getByRole("searchbox")).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("catalog.png"), fullPage: true });
     await checkPapers(catalog);
+    expect(await catalog.locator(".jl-abs-panel p").allTextContents()).toEqual(originalAbstracts);
     await catalog.getByRole("button", { name: "LLM Compression" }).click();
     await catalog.getByRole("searchbox").fill("XNC");
     await expect(catalog.getByRole("status")).toHaveText("1 of 3 publications");
@@ -196,22 +198,28 @@ async function checkPapers(publications) {
   const cards = publications.locator("ol.bibliography > li");
   await expect(cards).toHaveCount(3);
   const catalog = await publications.evaluate((el) => el.classList.contains("jl-catalog"));
-  await expect(publications.locator(".jl-paper-summary")).toHaveCount(catalog ? 0 : 3);
-  if (catalog) {
-    for (let i = 0; i < 3; i++) {
-      const button = cards.nth(i).locator(".jl-abs-toggle"),
-        panel = cards.nth(i).locator(".jl-abs-panel");
-      await expect(panel).toBeHidden();
-      await button.click();
-      await expect(panel).toBeVisible();
-      await expect(panel).toHaveText(/.{1500}/);
-      await expect(panel.locator("br,a")).toHaveCount(0);
-      await expect(panel.locator("p")).toHaveCount(1);
-      expect(await panel.textContent()).not.toMatch(/[\r\n]/);
-      if (i === 0) await publications.page().screenshot({ path: test.info().outputPath("abstract.png"), fullPage: true });
-      await button.press("Enter");
-      await expect(panel).toBeHidden();
+  await expect(publications.locator(".jl-paper-summary")).toHaveCount(0);
+  await expect(publications.getByRole("button", { name: "Copy BibTeX", exact: true })).toHaveCount(0);
+  await expect(publications.locator(".jl-abs-toggle")).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const button = cards.nth(i).locator(".jl-abs-toggle"),
+      panel = cards.nth(i).locator(".jl-abs-panel");
+    await expect(panel).toBeHidden();
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await button.click();
+    await expect(panel).toBeVisible();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(panel).toHaveText(/.{1500}/);
+    await expect(panel.locator("br,a")).toHaveCount(0);
+    await expect(panel.locator("p")).toHaveCount(1);
+    expect(await panel.textContent()).not.toMatch(/[\r\n]/);
+    if (i === 0) {
+      const path = test.info().outputPath(catalog ? "abstract.png" : "home-abstract.png");
+      await publications.page().screenshot({ path, fullPage: true });
     }
+    await button.press("Enter");
+    await expect(panel).toBeHidden();
+    await expect(button).toHaveAttribute("aria-expanded", "false");
   }
   await expect(publications.getByRole("status")).toHaveText("3 of 3 publications");
   await expect
@@ -272,6 +280,9 @@ test("Research tree links all three papers across topics", async ({ page }, test
     else await summary.click();
   }
   await expect(tree.locator("li a")).toHaveCount(6);
+  await expect(tree.locator('a[href="#lee2025prime"] small')).toHaveText(["2025 ICCD", "2025 ICCD", "2025 ICCD"]);
+  await expect(tree.locator('a[href="#lee2025xnc"] small')).toHaveText(["2025 ISCAS"]);
+  await expect(tree.locator('a[href="#hwang2025survey"] small')).toHaveText(["2025 SMPT", "2025 SMPT"]);
   await expect(tree.locator('a[href="#lee2025prime"]')).toHaveCount(3);
   await expect.poll(() => sidebar.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(2);
   await page.locator(".jl-sidebar .cv").scrollIntoViewIfNeeded();

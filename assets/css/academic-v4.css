@@ -323,13 +323,6 @@ body.dark .jl-site .publications ol.bibliography .abbr abbr {
   margin-top: 0.1rem;
 }
 
-.jl-paper-summary {
-  margin: 0.55rem 0 0.5rem !important;
-  max-width: 100ch;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
 .jl-site .publications ol.bibliography .links {
   display: flex;
   gap: 0.38rem;
@@ -685,11 +678,6 @@ body .post-header h1,
 }
 .jl-home #expand,
 .journey .range button,
-.jl-site button.copy-cite {
-  background: none;
-  border: 0;
-  padding: 4px 0;
-}
 #expand {
   display: block;
   margin: 0 0 6px auto;
@@ -796,9 +784,6 @@ html[data-theme="dark"] .jl-site .publications ol.bibliography .abbr abbr {
 }
 .jl-site .publications ol.bibliography .links a.btn:hover {
   background: var(--soft);
-}
-.jl-site .copy-cite {
-  margin-left: 0.5rem;
 }
 .jl-site .jl-query {
   background: var(--bg);
@@ -1534,6 +1519,10 @@ summary .pulse {
   text-decoration: none;
   font-size: 0.8rem;
   padding: 5px 4px;
+}
+.jl-sidebar .branches li a small {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .branches li a:hover,
 .branches li a:focus-visible {

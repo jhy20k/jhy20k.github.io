@@ -33,7 +33,10 @@
       link.title = entry.querySelector(".title").innerText.trim();
       link.textContent = paperNames[entry.id] || link.title;
       const venue = document.createElement("small");
-      venue.textContent = card.querySelector("abbr")?.textContent.trim() || "";
+      const heading = card.closest("ol.bibliography")?.previousElementSibling;
+      const year = heading?.textContent.match(/\b\d{4}\b/)?.[0];
+      const abbreviation = card.querySelector("abbr")?.textContent.trim();
+      venue.textContent = [year, abbreviation].filter(Boolean).join(" ");
       link.append(venue);
       const item = document.createElement("li");
       item.append(link);
